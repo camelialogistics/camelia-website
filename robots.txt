@@ -1,23 +1,31 @@
 User-agent: *
 Allow: /
+# Documents de travail (prototype de direction artistique) : inutiles aux moteurs
+Disallow: /docs/
 
 # Moteurs de recherche IA / assistants — indexation explicitement autorisée
 User-agent: GPTBot
 Allow: /
+Disallow: /docs/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /docs/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /docs/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /docs/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /docs/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /docs/
 
-Sitemap: https://camelialogistics.com/sitemap.xml
+Sitemap: https://camelia-logistics.com/sitemap.xml

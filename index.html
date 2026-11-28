@@ -1,637 +1,863 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <script>
-    (function () {
-        try {
-            var saved = localStorage.getItem('cl-theme');
-            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {}
-    })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camelia Logistics | Transport & livraison nouvelle génération au Cameroun</title>
-    <meta name="description" content="Camelia Logistics connecte particuliers et entreprises aux meilleurs transporteurs à Douala, Yaoundé et partout au Cameroun. Livraison urbaine, transport interurbain, déménagement et logistique pro avec suivi en temps réel.">
-    <meta name="keywords" content="logistique Cameroun, transport Douala, livraison Yaoundé, déménagement Cameroun, transport de marchandises, API logistique partenaire">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="Camelia Logistics">
-    <link rel="canonical" href="https://camelialogistics.com/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camelia Logistics — Livraison & transport au Cameroun</title>
+<meta name="description" content="Commandez une livraison, un déménagement ou un transport à Douala, Yaoundé et Bafoussam. Prix affiché avant la commande, paiement Mobile Money à la livraison.">
+<link rel="canonical" href="https://camelia-logistics.com/">
+<meta name="theme-color" content="#0E0E10">
 
-    <!-- Open Graph / Réseaux sociaux -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Camelia Logistics">
-    <meta property="og:locale" content="fr_CM">
-    <meta property="og:title" content="Camelia Logistics | Transport & livraison nouvelle génération au Cameroun">
-    <meta property="og:description" content="Colis, marchandises, déménagement : commandez un transporteur vérifié en un clic et suivez votre livraison en temps réel, partout au Cameroun.">
-    <meta property="og:image" content="https://camelialogistics.com/image/warehouse_09.webp">
-    <meta property="og:url" content="https://camelialogistics.com/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Camelia Logistics | Transport & livraison au Cameroun">
-    <meta name="twitter:description" content="Réservez un transporteur vérifié en un clic et suivez votre livraison en temps réel, partout au Cameroun.">
-    <meta name="twitter:image" content="https://camelialogistics.com/image/warehouse_09.webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CM">
+<meta property="og:site_name" content="Camelia Logistics">
+<meta property="og:url" content="https://camelia-logistics.com/">
+<meta property="og:title" content="Camelia Logistics — Livraison & transport au Cameroun">
+<meta property="og:description" content="Commandez une livraison, un déménagement ou un transport à Douala, Yaoundé et Bafoussam. Prix affiché avant la commande, paiement Mobile Money à la livraison.">
+<meta property="og:image" content="https://camelia-logistics.com/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Camelia Logistics — Votre colis prend la route.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Camelia Logistics — Livraison & transport au Cameroun">
+<meta name="twitter:description" content="Commandez une livraison, un déménagement ou un transport à Douala, Yaoundé et Bafoussam. Prix affiché avant la commande, paiement Mobile Money à la livraison.">
+<meta name="twitter:image" content="https://camelia-logistics.com/assets/img/og-cover.jpg">
 
-    <link rel="icon" type="image/webp" href="image/logo.webp">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 
-    <!-- Données structurées : identité de l'entreprise (SEO / Google Rich Results) -->
-    <script type="application/ld+json">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LocalBusiness",
+   "@id": "https://camelia-logistics.com/#organisation",
+   "name": "Camelia Logistics",
+   "legalName": "Camelia Logistics SARL",
+   "url": "https://camelia-logistics.com/",
+   "logo": "https://camelia-logistics.com/image/logo.webp",
+   "image": "https://camelia-logistics.com/image/logo.webp",
+   "description": "Livraison, déménagement, expédition, stockage et transport international au Cameroun, commandés depuis l'application Camelia Logistics.",
+   "foundingDate": "2024",
+   "telephone": "+237657519744",
+   "email": "camelialogisticss@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Entrée Casa",
+    "addressLocality": "Douala",
+    "addressCountry": "CM"
+   },
+   "areaServed": [
     {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Camelia Logistics",
-      "image": "https://camelialogistics.com/image/logo.webp",
-      "url": "https://camelialogistics.com/",
-      "telephone": "+237657519744",
-      "email": "camelialogisticss@gmail.com",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Entrée Casa",
-        "addressLocality": "Douala",
-        "addressCountry": "CM"
-      },
-      "areaServed": ["Douala", "Yaoundé", "Bafoussam", "Cameroun"],
-      "sameAs": [
-        "https://www.facebook.com/p/Camelia-logistics-100085180665945/",
-        "https://www.tiktok.com/@camelia.logistics",
-        "https://wa.me/237657519744"
-      ],
-      "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Livraison" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Déménagement" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Expédition" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Stockage" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Transport international" } }
-      ]
-    }
-    </script>
-
-    <!-- Données structurées : application mobile -->
-    <script type="application/ld+json">
+     "@type": "City",
+     "name": "Douala"
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "MobileApplication",
-      "name": "Camelia Logistics",
-      "operatingSystem": "Android",
-      "applicationCategory": "TravelApplication",
-      "url": "https://play.google.com/store/apps/details?id=com.camelia.logistics",
-      "author": { "@type": "Organization", "name": "Camelia Logistics" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "XAF" }
-    }
-    </script>
-
-    <!-- Données structurées : FAQ (reprend la section #faq de la page) -->
-    <script type="application/ld+json">
+     "@type": "City",
+     "name": "Yaoundé"
+    },
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Comment fonctionne l'application Camelia Logistics ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Vous décrivez votre besoin (type de service, adresses, marchandise) depuis l'application, vous recevez une offre, vous confirmez et payez, puis vous suivez la livraison en temps réel jusqu'à sa remise." }
-        },
-        {
-          "@type": "Question",
-          "name": "Dans quelles villes Camelia Logistics est-elle disponible ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Le service est actif à Douala, Yaoundé et Bafoussam, avec des livraisons interurbaines vers les principaux axes du Cameroun." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment sont calculés les tarifs ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Le prix est calculé selon la distance, le type de véhicule et la nature du chargement, et affiché avant toute confirmation." }
-        },
-        {
-          "@type": "Question",
-          "name": "Mes colis sont-ils en sécurité pendant le transport ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Chaque transporteur partenaire est vérifié avant son intégration au réseau, et vous pouvez suivre le trajet en temps réel." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment suivre ma livraison en temps réel ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Dès qu'un transporteur est assigné, l'écran de suivi de l'application affiche sa position et le statut de la course." }
-        },
-        {
-          "@type": "Question",
-          "name": "L'application est-elle disponible sur iPhone ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Camelia Logistics est disponible dès maintenant sur Google Play. La version iOS (App Store) arrive bientôt." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment supprimer mon compte et mes données ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "La suppression est possible directement depuis les paramètres de l'application, ou en contactant le support. Voir la page dédiée Suppression de compte." }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment devenir transporteur partenaire ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Contactez l'équipe via WhatsApp ou email avec vos informations (véhicule, zone d'activité) pour être accompagné dans l'intégration au réseau." }
-        }
-      ]
+     "@type": "City",
+     "name": "Bafoussam"
     }
-    </script>
-</head>
-<body>
-
-<!-- ===== NAVBAR ===== -->
-<nav class="cl-navbar" id="navbar">
-    <div class="container d-flex align-items-center justify-content-between">
-        <a class="cl-brand" href="#accueil">
-            <img src="image/logo.webp" alt="Logo Camelia Logistics" width="42" height="42">
-            <span>Camelia<em>Logistics</em></span>
-        </a>
-        <button class="cl-burger" id="burgerBtn" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="cl-nav-links" id="navLinks">
-            <a href="#accueil" class="cl-nav-link active">Accueil</a>
-            <a href="#services" class="cl-nav-link">Services</a>
-            <a href="#comment" class="cl-nav-link">Comment ça marche</a>
-            <a href="#temoignages" class="cl-nav-link">Témoignages</a>
-            <a href="#faq" class="cl-nav-link">FAQ</a>
-            <a href="api-partenaires.html" class="cl-nav-link">
-                <i class="bi bi-code-slash"></i> Développeurs
-            </a>
-            <a href="#download" class="cl-nav-cta">
-                <i class="bi bi-android2"></i> Télécharger
-            </a>
-            <button class="cl-theme-toggle" id="themeToggle" type="button" aria-label="Basculer entre thème clair et sombre">
-                <i class="bi bi-moon-stars-fill icon-light"></i>
-                <i class="bi bi-sun-fill icon-dark"></i>
-            </button>
-        </div>
-    </div>
-</nav>
-
-<!-- ===== HERO ===== -->
-<section class="cl-hero" id="accueil">
-    <div class="cl-hero-bg">
-        <div class="cl-hero-grid"></div>
-        <div class="cl-hero-swirl" aria-hidden="true">
-            <svg viewBox="0 0 600 600">
-                <g class="cl-swirl-spin">
-                    <circle cx="300" cy="120" r="70" fill="#4818F0"/>
-                    <circle cx="440" cy="190" r="55" fill="#30B4FC"/>
-                    <circle cx="470" cy="340" r="60" fill="#48D818"/>
-                    <circle cx="380" cy="470" r="50" fill="#C018D8"/>
-                    <circle cx="220" cy="470" r="55" fill="#FCC00C"/>
-                    <circle cx="130" cy="340" r="60" fill="#FC3018"/>
-                </g>
-            </svg>
-        </div>
-    </div>
-    <div class="container cl-hero-inner">
-        <div class="cl-hero-left reveal">
-            <div class="cl-badge">
-                <i class="bi bi-truck"></i>
-                <span class="theme-copy-light">Transport &amp; livraison · Cameroun</span>
-                <span class="theme-copy-dark"><span class="cl-live-dot"></span> Réseau actif · Douala, Yaoundé, Bafoussam</span>
-            </div>
-            <h1 class="cl-hero-title">
-                Toute votre logistique,<br>
-                <span class="cl-accent-word">en un tap.</span>
-            </h1>
-            <p class="cl-hero-sub">
-                Colis, déménagement, expédition, stockage ou transport international : réservez un transporteur vérifié et suivez votre livraison en temps réel, partout au Cameroun.
-            </p>
-            <div class="cl-store-badges">
-                <button class="cl-badge-btn" onclick="comingSoon()" type="button" aria-label="Bientôt disponible sur l'App Store">
-                    <img src="image/badges/app-store-badge.svg" alt="Bientôt disponible sur l'App Store" width="140" height="47">
-                </button>
-                <a class="cl-badge-btn" href="https://play.google.com/store/apps/details?id=com.camelia.logistics" target="_blank" rel="noopener" aria-label="Disponible sur Google Play">
-                    <img src="image/badges/google-play-badge.png" alt="Disponible sur Google Play" width="158" height="47">
-                </a>
-            </div>
-            <p class="cl-hero-trust"><i class="bi bi-shield-check"></i> Un réseau de transporteurs vérifiés à Douala, Yaoundé et Bafoussam</p>
-        </div>
-
-        <div class="cl-hero-right reveal-right">
-            <div class="cl-phone-wrap">
-                <img src="image/app.webp" alt="Aperçu de l'application mobile Camelia Logistics" class="cl-phone-img cl-float" width="630" height="420" fetchpriority="high">
-                <div class="cl-phone-glow"></div>
-                <div class="cl-floatcard fc-top">
-                    <i class="bi bi-geo-alt-fill"></i>
-                    <span>Suivi en temps réel</span>
-                </div>
-                <div class="cl-floatcard fc-bot">
-                    <i class="bi bi-shield-lock-fill"></i>
-                    <span>Paiement sécurisé</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="cl-hero-scroll-hint">
-        <span>Défiler</span>
-        <div class="cl-scroll-line"></div>
-    </div>
-</section>
-
-<!-- ===== STATS ===== -->
-<section class="cl-stats">
-    <div class="container">
-        <div class="cl-stats-grid">
-            <div class="cl-stat reveal-up">
-                <div class="cl-stat-num">2024</div>
-                <div class="cl-stat-label">Fondée à Douala</div>
-            </div>
-            <div class="cl-stat-divider"></div>
-            <div class="cl-stat reveal-up" style="animation-delay:.1s">
-                <div class="cl-stat-num">24/7</div>
-                <div class="cl-stat-label">Support client</div>
-            </div>
-            <div class="cl-stat-divider"></div>
-            <div class="cl-stat reveal-up" style="animation-delay:.2s">
-                <div class="cl-stat-num" data-count-to="95" data-suffix="%">0%</div>
-                <div class="cl-stat-label">Livraisons à l'heure</div>
-            </div>
-            <div class="cl-stat-divider"></div>
-            <div class="cl-stat reveal-up" style="animation-delay:.3s">
-                <div class="cl-stat-num" data-count-to="3" data-suffix="+">0+</div>
-                <div class="cl-stat-label">Villes couvertes</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== SERVICES ===== -->
-<section class="cl-services" id="services">
-    <div class="cl-section-bg-text">SERVICES</div>
-    <div class="container">
-        <div class="cl-section-head reveal-up">
-            <span class="cl-overline">Nos solutions</span>
-            <h2 class="cl-section-title">Des services pensés<br><span class="cl-accent-word">pour vous</span></h2>
-        </div>
-        <div class="cl-services-grid">
-            <div class="cl-service-card reveal-up">
-                <div class="cl-svc-icon accent-red"><i class="bi bi-box-seam-fill"></i></div>
-                <h3>Livraison</h3>
-                <p>Colis rapide à prix fixe, de quartier à quartier ou d'une ville à l'autre. Suivi en temps réel jusqu'à la remise.</p>
-                <div class="cl-svc-hover-line"></div>
-            </div>
-            <div class="cl-service-card reveal-up" style="animation-delay:.1s">
-                <div class="cl-svc-icon accent-yellow"><i class="bi bi-house-door-fill"></i></div>
-                <h3>Déménagement</h3>
-                <p>Devis avec photos, camions adaptés et équipe disponible — résidentiel ou professionnel, sans stress.</p>
-                <div class="cl-svc-hover-line"></div>
-            </div>
-            <div class="cl-service-card reveal-up" style="animation-delay:.2s">
-                <div class="cl-svc-icon accent-green"><i class="bi bi-signpost-split-fill"></i></div>
-                <h3>Expédition</h3>
-                <p>Envoi de marchandises à travers le Cameroun avec suivi national, du dépôt à la livraison.</p>
-                <div class="cl-svc-hover-line"></div>
-            </div>
-            <div class="cl-service-card reveal-up" style="animation-delay:.3s">
-                <div class="cl-svc-icon accent-magenta"><i class="bi bi-archive-fill"></i></div>
-                <h3>Stockage</h3>
-                <p>Entreposage court ou long terme dans nos entrepôts sécurisés, avec accès facilité à vos marchandises.</p>
-                <div class="cl-svc-hover-line"></div>
-            </div>
-            <div class="cl-service-card reveal-up" style="animation-delay:.4s">
-                <div class="cl-svc-icon accent-blue"><i class="bi bi-globe-americas"></i></div>
-                <h3>Transport international</h3>
-                <p>Marchandises à l'étranger, formalités et suivi douanier pris en charge de bout en bout.</p>
-                <div class="cl-svc-hover-line"></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== HOW IT WORKS ===== -->
-<section class="cl-how" id="comment">
-    <div class="container">
-        <div class="cl-section-head reveal-up">
-            <span class="cl-overline">Le processus</span>
-            <h2 class="cl-section-title">Comment ça<br><span class="cl-accent-word">marche ?</span></h2>
-        </div>
-        <div class="cl-how-timeline">
-            <div class="cl-how-line"></div>
-            <div class="cl-how-step reveal-up">
-                <div class="cl-step-dot"><span>1</span></div>
-                <div class="cl-step-content">
-                    <div class="cl-step-icon"><i class="bi bi-phone-fill"></i></div>
-                    <h3>Décrivez votre besoin</h3>
-                    <p>Indiquez votre départ, destination, type de marchandise et date souhaitée via l'application.</p>
-                </div>
-            </div>
-            <div class="cl-how-step reveal-up" style="animation-delay:.15s">
-                <div class="cl-step-dot"><span>2</span></div>
-                <div class="cl-step-content">
-                    <div class="cl-step-icon"><i class="bi bi-people-fill"></i></div>
-                    <h3>Recevez des offres</h3>
-                    <p>Nos transporteurs partenaires répondent en temps réel. Comparez les profils, tarifs et avis.</p>
-                </div>
-            </div>
-            <div class="cl-how-step reveal-up" style="animation-delay:.3s">
-                <div class="cl-step-dot"><span>3</span></div>
-                <div class="cl-step-content">
-                    <div class="cl-step-icon"><i class="bi bi-credit-card-fill"></i></div>
-                    <h3>Confirmez et payez</h3>
-                    <p>Sélectionnez votre transporteur et réglez en toute sécurité depuis l'application.</p>
-                </div>
-            </div>
-            <div class="cl-how-step reveal-up" style="animation-delay:.45s">
-                <div class="cl-step-dot"><span>4</span></div>
-                <div class="cl-step-content">
-                    <div class="cl-step-icon"><i class="bi bi-geo-alt-fill"></i></div>
-                    <h3>Suivez en direct</h3>
-                    <p>Tracez votre livraison en temps réel. Votre marchandise arrive à destination, vous êtes notifié.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== TESTIMONIALS ===== -->
-<section class="cl-testi" id="temoignages">
-    <div class="cl-section-bg-text">AVIS</div>
-    <div class="container">
-        <div class="cl-section-head reveal-up">
-            <span class="cl-overline">Ce qu'ils disent</span>
-            <h2 class="cl-section-title">Témoignages<br><span class="cl-accent-word">clients</span></h2>
-        </div>
-        <div class="cl-testi-grid">
-            <div class="cl-testi-card reveal-up">
-                <div class="cl-testi-quote"><i class="bi bi-quote"></i></div>
-                <p>"J'envoie mes colis de Douala à Bafoussam tous les semaines. Avec Camelia Logistics, c'est devenu simple et fiable. Je ne pourrais plus m'en passer !"</p>
-                <div class="cl-testi-author">
-                    <div class="cl-testi-avatar"><i class="bi bi-person-fill"></i></div>
-                    <div>
-                        <strong>Jean-Pierre Mbarga</strong>
-                        <span>Commerçant, Douala</span>
-                    </div>
-                </div>
-            </div>
-            <div class="cl-testi-card reveal-up" style="animation-delay:.1s">
-                <div class="cl-testi-quote"><i class="bi bi-quote"></i></div>
-                <p>"Rapide, professionnel et transparent sur les tarifs. J'ai déménagé sans stress. L'équipe est à l'écoute et mon mobilier est arrivé intact."</p>
-                <div class="cl-testi-author">
-                    <div class="cl-testi-avatar"><i class="bi bi-person-fill"></i></div>
-                    <div>
-                        <strong>Mélanie Fotso</strong>
-                        <span>Vendeuse de vêtements</span>
-                    </div>
-                </div>
-            </div>
-            <div class="cl-testi-card reveal-up" style="animation-delay:.2s">
-                <div class="cl-testi-quote"><i class="bi bi-quote"></i></div>
-                <p>"J'ai choisi le pick-up pour transporter mes matériaux à Bafoussam. Aucun souci, professionnel ! Je recommande vivement Camelia Logistics."</p>
-                <div class="cl-testi-author">
-                    <div class="cl-testi-avatar"><i class="bi bi-person-fill"></i></div>
-                    <div>
-                        <strong>Alex Tchoumi</strong>
-                        <span>Artisan, Yaoundé</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== DOWNLOAD ===== -->
-<section class="cl-download" id="download">
-    <div class="cl-download-bg">
-        <div class="cl-download-glow"></div>
-    </div>
-    <div class="container">
-        <div class="cl-download-inner">
-            <div class="cl-download-text reveal">
-                <span class="cl-overline light">Application mobile</span>
-                <h2 class="cl-section-title light">Téléchargez<br><span class="cl-accent-word">l'application</span></h2>
-                <p>Commandez un véhicule depuis votre téléphone en quelques secondes. Suivi en direct, paiement sécurisé, tout en un.</p>
-                <div class="cl-dl-buttons">
-                    <a href="https://play.google.com/store/apps/details?id=com.camelia.logistics" class="cl-store-btn available" target="_blank" rel="noopener">
-                        <i class="bi bi-google-play"></i>
-                        <div><small>Disponible sur</small><strong>Google Play</strong></div>
-                    </a>
-                    <button class="cl-store-btn disabled" onclick="comingSoon()" type="button">
-                        <i class="bi bi-apple"></i>
-                        <div><small>Bientôt sur</small><strong>App Store</strong></div>
-                    </button>
-                </div>
-            </div>
-            <div class="cl-download-visual reveal-right">
-                <div class="cl-phone-wrap">
-                    <img src="image/app.webp" alt="Aperçu de l'application mobile Camelia Logistics" class="cl-phone-img" width="630" height="420" loading="lazy">
-                    <div class="cl-phone-glow"></div>
-                </div>
-                <div class="cl-qr-card">
-                    <img src="image/badges/playstore-qr.svg" alt="QR code de téléchargement Google Play" width="88" height="88" loading="lazy">
-                    <span>Scannez pour<br>télécharger</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="cl-faq" id="faq">
-    <div class="container">
-        <div class="cl-section-head reveal-up">
-            <span class="cl-overline">Questions fréquentes</span>
-            <h2 class="cl-section-title">Tout ce qu'il faut<br><span class="cl-accent-word">savoir</span></h2>
-        </div>
-        <div class="cl-faq-list">
-            <details class="cl-faq-item reveal-up">
-                <summary>Comment fonctionne l'application Camelia Logistics ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Vous décrivez votre besoin (type de service, adresses, marchandise) depuis l'application, vous recevez une offre, vous confirmez et payez, puis vous suivez la livraison en temps réel jusqu'à sa remise.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Dans quelles villes Camelia Logistics est-elle disponible ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Le service est actif à Douala, Yaoundé et Bafoussam, avec des livraisons interurbaines vers les principaux axes du Cameroun. La couverture s'élargit progressivement.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Comment sont calculés les tarifs ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Le prix est calculé selon la distance, le type de véhicule et la nature du chargement. Le montant est affiché avant toute confirmation, sans frais cachés.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Mes colis sont-ils en sécurité pendant le transport ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Chaque transporteur partenaire est vérifié avant son intégration au réseau. Vous pouvez suivre le trajet en temps réel et échanger directement avec le transporteur assigné.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Comment suivre ma livraison en temps réel ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Dès qu'un transporteur est assigné, l'écran de suivi de l'application affiche sa position et le statut de la course jusqu'à la livraison.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Quels moyens de paiement sont acceptés ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Les paiements se font directement depuis l'application, via les moyens proposés au moment de la confirmation de commande.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Puis-je annuler une commande ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Oui, depuis l'application, tant que la course n'est pas terminée. Des frais peuvent s'appliquer selon l'avancement, affichés avant confirmation de l'annulation.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>L'application est-elle disponible sur iPhone ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Camelia Logistics est disponible dès maintenant sur Google Play. La version iOS (App Store) arrive bientôt.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Comment supprimer mon compte et mes données ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>La suppression est possible directement depuis les paramètres de l'application, ou en nous contactant. Le détail de la procédure est expliqué sur notre <a href="account-deletion/">page dédiée</a>.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Comment devenir transporteur partenaire ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Contactez-nous via WhatsApp ou email avec vos informations (véhicule, zone d'activité) ; notre équipe vous accompagne pour l'intégration au réseau.</div></div>
-            </details>
-            <details class="cl-faq-item reveal-up">
-                <summary>Que faire en cas de problème avec ma livraison ?<i class="bi bi-chevron-down"></i></summary>
-                <div class="cl-faq-a"><div>Notre support est disponible 24/7 par email ou WhatsApp — voir notre <a href="support/">page support</a> pour les coordonnées et l'assistance.</div></div>
-            </details>
-        </div>
-    </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="cl-footer">
-    <div class="container">
-        <div class="cl-footer-top">
-            <div class="cl-footer-brand-col">
-                <div class="cl-footer-brand">
-                    <img src="image/logo.webp" alt="Logo Camelia Logistics" width="40" height="40" loading="lazy">
-                    <span>Camelia Logistics</span>
-                </div>
-                <p>Votre partenaire de confiance pour le transport au Cameroun. Rapidité, sécurité et innovation.</p>
-                <div class="cl-socials">
-                    <a href="https://www.facebook.com/p/Camelia-logistics-100085180665945/" class="cl-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/237657519744" class="cl-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                    <a href="#" class="cl-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@camelia.logistics" class="cl-social" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="cl-footer-col">
-                <h4>Navigation</h4>
-                <ul>
-                    <li><a href="#accueil">Accueil</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#comment">Comment ça marche</a></li>
-                    <li><a href="#temoignages">Témoignages</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#download">Télécharger</a></li>
-                </ul>
-            </div>
-            <div class="cl-footer-col">
-                <h4>Légal</h4>
-                <ul>
-                    <li><a href="legal.html#about">À propos</a></li>
-                    <li><a href="privacy-policy/index.html">Politique de confidentialité</a></li>
-                    <li><a href="terms-of-service/index.html">Conditions d'utilisation</a></li>
-                    <li><a href="account-deletion/index.html">Suppression de compte</a></li>
-                    <li><a href="support/index.html">Support</a></li>
-                </ul>
-            </div>
-            <div class="cl-footer-col">
-                <h4>Développeurs</h4>
-                <ul>
-                    <li><a href="api-partenaires.html"><i class="bi bi-code-slash"></i> API Partenaires</a></li>
-                    <li><a href="api-partenaires.html#webhooks"><i class="bi bi-broadcast"></i> Webhooks</a></li>
-                    <li><a href="mailto:camelialogisticss@gmail.com?subject=Devenir%20partenaire%20API"><i class="bi bi-envelope-fill"></i> Devenir partenaire</a></li>
-                </ul>
-            </div>
-            <div class="cl-footer-col">
-                <h4>Contact</h4>
-                <ul class="cl-contact-list">
-                    <li><i class="bi bi-geo-alt-fill"></i> Entrée Casa, Douala, Cameroun</li>
-                    <li><i class="bi bi-telephone-fill"></i> +237 6 57 51 97 44</li>
-                    <li><i class="bi bi-envelope-fill"></i> camelialogisticss@gmail.com</li>
-                </ul>
-            </div>
-        </div>
-        <div class="cl-footer-bottom">
-            <span>&copy; <span id="currentYear">2026</span> <strong>Camelia Logistics SARL</strong>. Tous droits réservés.</span>
-            <span>Design par <strong>Maximilien Pele</strong></span>
-        </div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-
-// ---- Bascule theme clair/sombre ----
-const themeToggle = document.getElementById("themeToggle");
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("cl-theme", next); } catch (e) {}
-  });
-}
-
-// ---- Navbar scroll ----
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ---- Mobile burger ----
-const burger = document.getElementById('burgerBtn');
-const navLinks = document.getElementById('navLinks');
-burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-});
-navLinks.querySelectorAll('.cl-nav-link, .cl-nav-cta, .cl-theme-toggle').forEach(l => {
-    l.addEventListener('click', () => {
-        burger.classList.remove('open');
-        navLinks.classList.remove('open');
-    });
-});
-
-// ---- Reveal on scroll ----
-const revealEls = document.querySelectorAll('.reveal, .reveal-up, .reveal-right');
-const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-revealEls.forEach(el => obs.observe(el));
-
-// ---- Compteurs de statistiques animés ----
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const counters = document.querySelectorAll('[data-count-to]');
-const countObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.countTo, 10);
-        const suffix = el.dataset.suffix || '';
-        countObs.unobserve(el);
-        if (prefersReducedMotion) {
-            el.textContent = target + suffix;
-            return;
-        }
-        const duration = 1400;
-        const start = performance.now();
-        function tick(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.round(target * eased) + suffix;
-            if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-    });
-}, { threshold: 0.5 });
-counters.forEach(el => countObs.observe(el));
-
-// ---- Année du copyright ----
-const yearEl = document.getElementById('currentYear');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-// ---- Active nav link ----
-const sections = document.querySelectorAll('section[id]');
-const navA = document.querySelectorAll('.cl-nav-link');
-window.addEventListener('scroll', () => {
-    let cur = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
-    navA.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
-});
-
-function comingSoon() {
-    alert("📱 L'application sera bientôt disponible sur les stores officiels !");
+   ],
+   "sameAs": [
+    "https://www.facebook.com/p/Camelia-logistics-100085180665945/",
+    "https://www.tiktok.com/@camelia.logistics"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Livraison"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Déménagement"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Expédition"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Stockage"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Transport international"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "Camelia Logistics",
+   "operatingSystem": "Android",
+   "applicationCategory": "BusinessApplication",
+   "url": "https://play.google.com/store/apps/details?id=com.camelia.logistics",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=com.camelia.logistics",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://camelia-logistics.com/#organisation"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "XAF"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "Camelia Logistics",
+   "operatingSystem": "iOS",
+   "applicationCategory": "BusinessApplication",
+   "url": "https://apps.apple.com/cm/app/camelia-logistics/id6766570890",
+   "downloadUrl": "https://apps.apple.com/cm/app/camelia-logistics/id6766570890",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://camelia-logistics.com/#organisation"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "XAF"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://camelia-logistics.com/#site",
+   "url": "https://camelia-logistics.com/",
+   "name": "Camelia Logistics",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://camelia-logistics.com/#organisation"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://camelia-logistics.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Comment fonctionne l'application Camelia Logistics ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vous décrivez votre besoin (type de service, adresses, marchandise) depuis l'application. Le prix est calculé automatiquement selon la distance, le type de véhicule et le type de service, et affiché avant que vous commandiez. Un chauffeur vérifié disponible à proximité accepte la course, puis vous recevez une notification à chaque étape jusqu'à la livraison."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dans quelles villes Camelia Logistics est-elle disponible ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le service est actif à Douala, Yaoundé et Bafoussam. Les expéditions entre ces villes sont organisées par notre équipe, sur demande via WhatsApp."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment sont calculés les tarifs ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le prix est calculé automatiquement selon la distance, le type de véhicule et le type de service. Le montant est affiché avant que vous commandiez, sans frais cachés."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment suivre ma commande ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "L'application affiche l'avancement étape par étape (commande reçue, chauffeur assigné, colis récupéré, en route, livré) et vous envoie une notification à chaque changement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quels moyens de paiement sont acceptés ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Le paiement se fait par Mobile Money dans l'application, avec Orange Money ou MTN Mobile Money, à la livraison : quand vous confirmez avoir reçu votre colis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment les transporteurs sont-ils vérifiés ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Avant l'activation d'un compte transporteur, nous contrôlons sa pièce d'identité, son permis de conduire et la carte grise du véhicule. À la collecte puis à la livraison, le chauffeur prend une photo du colis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment créer un compte ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depuis l'application, avec votre numéro de téléphone et votre adresse email, ou directement avec votre compte Google."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Puis-je annuler une commande ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui, depuis l'application, tant que la course n'est pas terminée. Des frais peuvent s'appliquer selon l'avancement ; ils sont affichés avant la confirmation de l'annulation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "L'application est-elle disponible sur iPhone ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Camelia Logistics est disponible sur l'App Store et sur Google Play."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment supprimer mon compte et mes données ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "La suppression est possible directement depuis les paramètres de l'application, ou en nous contactant. Le détail de la procédure est expliqué sur notre page dédiée."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment devenir transporteur partenaire ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Contactez-nous via WhatsApp ou email avec vos informations (véhicule, zone d'activité) ; notre équipe vous accompagne pour l'intégration au réseau."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que faire en cas de problème avec ma livraison ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Notre support est disponible 24/7 par email ou WhatsApp. Consultez notre page support pour les coordonnées et l'assistance."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
+<script defer src="assets/js/site.js"></script>
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/js/journey.js"></script>
+</head>
+<body class="home">
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="./" aria-label="Camelia Logistics, accueil">Camelia <span>Logistics</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#trajet">Le trajet</a>
+      <a href="#services">Services</a>
+      <a href="#villes">Villes</a>
+      <a href="#avis">Avis</a>
+      <a href="#developpeurs">Développeurs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#telecharger">Télécharger l'app</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav class="menu-panel" id="menu" aria-label="Menu mobile" hidden>
+    <a href="#trajet">Le trajet</a>
+    <a href="#services">Services</a>
+    <a href="#villes">Villes</a>
+    <a href="#avis">Avis</a>
+    <a href="#developpeurs">Développeurs</a>
+    <a href="#faq">FAQ</a>
+    <a class="menu-cta" href="#telecharger">Télécharger l'app</a>
+  </nav>
+</header>
+
+<main class="journey" id="contenu">
+
+  <!-- La route : tracée par journey.js à partir des éléments [data-road] de la page -->
+  <svg class="road" aria-hidden="true" focusable="false">
+    <path class="road-band"/>
+    <path class="road-center"/>
+    <path class="road-progress"/>
+  </svg>
+
+  <!-- Le véhicule, vu de dessus, orienté vers la droite. Un seul modèle visible à la fois. -->
+  <div class="vehicle" aria-hidden="true">
+    <svg class="vh vh-tricycle is-active" data-model="tricycle" viewBox="-34 0 178 72" width="150" height="61" focusable="false">
+      <g class="speed" stroke="#9A9AA2" stroke-width="2.5" stroke-linecap="round">
+        <line x1="-30" y1="20" x2="-10" y2="20"/><line x1="-24" y1="36" x2="-4" y2="36"/><line x1="-30" y1="52" x2="-10" y2="52"/>
+      </g>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="1" fill="#0E0E10">
+        <rect x="14" y="0" width="26" height="10" rx="3"/><rect x="14" y="62" width="26" height="10" rx="3"/>
+        <rect x="68" y="31" width="44" height="10" rx="4"/><rect x="108" y="31" width="28" height="10" rx="3"/>
+      </g>
+      <g class="tread" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 4">
+        <line x1="16" y1="5" x2="38" y2="5"/><line x1="16" y1="67" x2="38" y2="67"/><line x1="110" y1="36" x2="134" y2="36"/>
+      </g>
+      <rect x="4" y="7" width="66" height="58" rx="7" fill="#fff"/>
+      <rect x="4" y="30" width="66" height="12" fill="#4818F0"/>
+      <line x1="37" y1="9" x2="37" y2="63" stroke="#0E0E10" stroke-opacity=".2" stroke-width="1.5"/>
+      <rect x="4" y="7" width="66" height="58" rx="7" fill="none" stroke="#0E0E10" stroke-width="2.5"/>
+      <ellipse cx="80" cy="36" rx="10" ry="19" fill="#1C1C20" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <path d="M84 22 98 17M84 50l14 5" stroke="#1C1C20" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="13" x2="100" y2="59" stroke="#0E0E10" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="82" cy="36" r="11" fill="#0E0E10" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <path d="M88 30a8 8 0 0 1 0 12" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="139" cy="36" r="2.5" fill="#FCC00C"/>
+    </svg>
+    <!-- Fourgonnette : caisse blanche à bande indigo, pare-brise à l'avant (à droite) -->
+    <svg class="vh vh-van" data-model="van" viewBox="-34 0 210 80" width="178" height="68" focusable="false">
+      <g class="speed" stroke="#9A9AA2" stroke-width="2.5" stroke-linecap="round">
+        <line x1="-30" y1="22" x2="-8" y2="22"/><line x1="-24" y1="40" x2="-2" y2="40"/><line x1="-30" y1="58" x2="-8" y2="58"/>
+      </g>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="1" fill="#0E0E10">
+        <rect x="20" y="0" width="28" height="11" rx="3"/><rect x="20" y="69" width="28" height="11" rx="3"/>
+        <rect x="120" y="0" width="28" height="11" rx="3"/><rect x="120" y="69" width="28" height="11" rx="3"/>
+      </g>
+      <g class="tread" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 4">
+        <line x1="22" y1="5" x2="46" y2="5"/><line x1="22" y1="75" x2="46" y2="75"/>
+        <line x1="122" y1="5" x2="146" y2="5"/><line x1="122" y1="75" x2="146" y2="75"/>
+      </g>
+      <rect x="138" y="1" width="8" height="8" rx="2" fill="#0E0E10"/><rect x="138" y="71" width="8" height="8" rx="2" fill="#0E0E10"/>
+      <rect x="4" y="8" width="160" height="64" rx="11" fill="#fff"/>
+      <rect x="4" y="34" width="116" height="12" fill="#4818F0"/>
+      <line x1="120" y1="11" x2="120" y2="69" stroke="#0E0E10" stroke-opacity=".25" stroke-width="1.5"/>
+      <path d="M130 14h10c8 8 8 44 0 52h-10c4-12 4-40 0-52Z" fill="#1C1C20"/>
+      <rect x="4" y="8" width="160" height="64" rx="11" fill="none" stroke="#0E0E10" stroke-width="2.5"/>
+      <circle cx="166" cy="20" r="2.5" fill="#FCC00C"/><circle cx="166" cy="60" r="2.5" fill="#FCC00C"/>
+    </svg>
+
+    <!-- Camion Dina : grande caisse à bande indigo, cabine sombre à l'avant -->
+    <svg class="vh vh-dina" data-model="dina" viewBox="-34 0 250 84" width="214" height="72" focusable="false">
+      <g class="speed" stroke="#9A9AA2" stroke-width="2.5" stroke-linecap="round">
+        <line x1="-30" y1="22" x2="-8" y2="22"/><line x1="-24" y1="42" x2="-2" y2="42"/><line x1="-30" y1="62" x2="-8" y2="62"/>
+      </g>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="1" fill="#0E0E10">
+        <rect x="16" y="0" width="26" height="11" rx="3"/><rect x="16" y="73" width="26" height="11" rx="3"/>
+        <rect x="46" y="0" width="26" height="11" rx="3"/><rect x="46" y="73" width="26" height="11" rx="3"/>
+        <rect x="170" y="2" width="24" height="10" rx="3"/><rect x="170" y="72" width="24" height="10" rx="3"/>
+      </g>
+      <g class="tread" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 4">
+        <line x1="18" y1="5" x2="40" y2="5"/><line x1="18" y1="79" x2="40" y2="79"/>
+        <line x1="48" y1="5" x2="70" y2="5"/><line x1="48" y1="79" x2="70" y2="79"/>
+        <line x1="172" y1="7" x2="192" y2="7"/><line x1="172" y1="77" x2="192" y2="77"/>
+      </g>
+      <rect x="4" y="6" width="150" height="72" rx="6" fill="#fff"/>
+      <rect x="4" y="36" width="150" height="12" fill="#4818F0"/>
+      <g stroke="#0E0E10" stroke-opacity=".18" stroke-width="1.5"><line x1="54" y1="8" x2="54" y2="76"/><line x1="104" y1="8" x2="104" y2="76"/></g>
+      <rect x="4" y="6" width="150" height="72" rx="6" fill="none" stroke="#0E0E10" stroke-width="2.5"/>
+      <rect x="154" y="38" width="8" height="8" fill="#1C1C20"/>
+      <rect x="160" y="12" width="46" height="60" rx="9" fill="#1C1C20" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <path d="M190 18c7 9 7 39 0 48" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="207" cy="22" r="2.5" fill="#FCC00C"/><circle cx="207" cy="62" r="2.5" fill="#FCC00C"/>
+    </svg>
+  </div>
+  <span class="road-pin road-pin-start" aria-hidden="true">Départ</span>
+  <span class="road-pin road-pin-end" aria-hidden="true">Arrivée</span>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <h1 id="hero-title" class="hero-title">
+        <span class="line"><span class="word">Votre</span> <span class="word">colis</span></span>
+        <span class="line"><span class="word">prend</span> <span class="word">la</span> <span class="word">route<span class="dot">.</span></span></span>
+      </h1>
+      <p class="hero-sub fade">Colis, déménagement, expédition&#8239;: commandez un transporteur vérifié, voyez le prix avant de valider et payez par Mobile Money à la livraison.</p>
+      <div class="store-buttons fade">
+        <a class="btn btn-primary" href="https://apps.apple.com/cm/app/camelia-logistics/id6766570890" target="_blank" rel="noopener" aria-label="Télécharger sur l'App Store (nouvel onglet)">
+          App Store <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.camelia.logistics" target="_blank" rel="noopener" aria-label="Télécharger sur Google Play (nouvel onglet)">
+          Google Play <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <ul class="hero-facts fade" aria-label="Camelia Logistics en chiffres">
+        <li><b>2024</b> fondée à Douala</li>
+        <li><b>24/7</b> support client</li>
+        <li><b>95&nbsp;%</b> livraisons à l'heure</li>
+      </ul>
+    </div>
+    <span class="road-anchor hero-anchor" data-road aria-hidden="true"></span>
+  </section>
+
+  <!-- ===================== LES ARRÊTS ===================== -->
+  <section class="steps" id="trajet" aria-labelledby="trajet-title" data-vehicle="tricycle">
+    <div class="wrap steps-intro">
+      <p class="eyebrow">Le trajet</p>
+      <h2 id="trajet-title" class="steps-title">Cinq arrêts, de la commande au paiement.</h2>
+    </div>
+
+    <!-- 01 -->
+    <article class="step" aria-labelledby="s1-title" style="--c:var(--sky)">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">01</span>
+        <span class="stop" data-road data-stop="Commande reçue" data-color="#30B4FC" aria-hidden="true"></span>
+      </div>
+      <div class="step-content reveal">
+        <p class="status-label"><i aria-hidden="true"></i>01 · Commande reçue</p>
+        <h3 id="s1-title">Vous commandez. Le prix est déjà là.</h3>
+        <p>Posez l'épingle sur la carte, décrivez le colis, choisissez le véhicule. Le prix est calculé automatiquement selon la distance, le véhicule et le type de service, et s'affiche avant que vous validiez&#8239;: pas de négociation, pas de surprise.</p>
+        <div class="ui" aria-hidden="true">
+          <span class="moment" data-lottie="assets/lottie/box.lottie"></span>
+          <div class="ui-route">
+            <span class="pa"></span><span>Akwa, Douala</span>
+            <span class="bar"></span><span></span>
+            <span class="pb"></span><span>Bonamoussadi, Douala</span>
+          </div>
+          <div class="ui-row"><span>Véhicule</span><b>Tricycle</b></div>
+          <div class="ui-row"><span>Prix total</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Affiché avant validation</span></div>
+          <div class="ui-btn">Commander</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="step is-right" aria-labelledby="s2-title" style="--c:var(--magenta)">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">02</span>
+        <span class="stop" data-road data-stop="Chauffeur assigné" data-color="#C018D8" aria-hidden="true"></span>
+      </div>
+      <div class="step-content reveal">
+        <p class="status-label"><i aria-hidden="true"></i>02 · Chauffeur assigné</p>
+        <h3 id="s2-title">Un transporteur vérifié accepte la course.</h3>
+        <p>Le chauffeur disponible le plus proche prend la commande. Sa pièce d'identité, son permis de conduire et sa carte grise ont été contrôlés avant qu'il puisse rouler pour Camelia Logistics.</p>
+        <div class="ui" aria-hidden="true">
+          <span class="moment" data-lottie="assets/lottie/verified.lottie"></span>
+          <div class="ui-driver">
+            <span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+            <div><b>Votre chauffeur</b><small>Tricycle · à proximité</small></div>
+            <span class="chip"><i></i>Course acceptée</span>
+          </div>
+          <div class="ui-row"><span>Pièce d'identité</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Vérifiée</span></div>
+          <div class="ui-row"><span>Permis de conduire</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Vérifié</span></div>
+          <div class="ui-row"><span>Carte grise</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Vérifiée</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="step" aria-labelledby="s3-title" style="--c:var(--yellow)">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">03</span>
+        <span class="stop" data-road data-stop="Colis récupéré" data-color="#FCC00C" aria-hidden="true"></span>
+      </div>
+      <div class="step-content reveal">
+        <p class="status-label"><i aria-hidden="true"></i>03 · Colis récupéré</p>
+        <h3 id="s3-title">Le colis est pris en charge, photo à l'appui.</h3>
+        <p>Au point d'enlèvement, le chauffeur photographie votre colis. Cette preuve de collecte est ajoutée à votre commande et vous êtes notifié.</p>
+        <div class="ui" aria-hidden="true">
+          <span class="moment" data-lottie="assets/lottie/camera-yellow.lottie"></span>
+          <div class="ui-photo">
+            <svg viewBox="0 0 120 80"><path class="frame" d="M8 22V8h14M98 8h14v14M112 58v14H98M22 72H8V58"/><path class="box" d="M60 20 86 32v26L60 70 34 58V32Z M34 32l26 12 26-12 M60 44v26 M47 26l26 12"/></svg>
+            <small>Photo de collecte</small>
+          </div>
+          <div class="ui-row"><span>Preuve de collecte</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Photo ajoutée</span></div>
+          <div class="ui-row"><span>Statut</span><span class="chip"><i></i>Colis récupéré</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="step is-right" aria-labelledby="s4-title" style="--c:var(--red)">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">04</span>
+        <span class="stop" data-road data-stop="En route" data-color="#FC3018" aria-hidden="true"></span>
+      </div>
+      <div class="step-content reveal">
+        <p class="status-label"><i aria-hidden="true"></i>04 · En route</p>
+        <h3 id="s4-title">En route. Vous êtes prévenu à chaque étape.</h3>
+        <p>Pas de carte à surveiller&#8239;: l'application vous envoie une notification à chaque changement d'étape. Vous savez toujours où en est votre commande, de la prise en charge à la remise.</p>
+        <div class="ui" aria-hidden="true">
+          <span class="moment" data-lottie="assets/lottie/bell.lottie"></span>
+          <div class="ui-notif">
+            <span class="app-ic">C</span>
+            <div><b>Camelia Logistics</b><small>Votre colis est en route.</small></div>
+            <small class="when">maintenant</small>
+          </div>
+          <ol class="ui-steps">
+            <li class="done" style="--c:var(--sky)">Commande reçue</li>
+            <li class="done" style="--c:var(--magenta)">Chauffeur assigné</li>
+            <li class="done" style="--c:var(--yellow)">Colis récupéré</li>
+            <li class="now" style="--c:var(--red)">En route</li>
+            <li style="--c:var(--green)">Livré</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="step" aria-labelledby="s5-title" style="--c:var(--green)">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">05</span>
+        <span class="stop" data-road data-stop="Livré" data-color="#48D818" aria-hidden="true"></span>
+      </div>
+      <div class="step-content reveal">
+        <p class="status-label"><i aria-hidden="true"></i>05 · Livré</p>
+        <h3 id="s5-title">Livré. Vous confirmez, puis vous payez.</h3>
+        <p>À la remise, le chauffeur prend une photo de livraison. Vous confirmez avoir reçu votre colis, puis vous payez dans l'application par Orange Money ou MTN Mobile Money. Rien n'est payé avant la course.</p>
+        <div class="ui ui-pay-card" aria-hidden="true">
+          <span class="moment" data-lottie="assets/lottie/camera-green.lottie assets/lottie/payment.lottie"></span>
+          <div class="ui-row"><span>Preuve de livraison</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Photo ajoutée</span></div>
+          <div class="ui-row"><span>Colis reçu</span><span class="check"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Confirmé</span></div>
+          <div class="ui-pay"><span>Orange Money</span><span>MTN Mobile Money</span></div>
+          <div class="ui-btn"><span class="to-pay">Payer par Mobile Money</span><span class="paid">Paiement confirmé</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="services" id="services" aria-labelledby="services-title" data-shot="services">
+    <div class="wrap lane-grid services-head">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:55%"></span></div>
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">Cinq façons de faire bouger vos marchandises.</h2>
+        <p class="lede">Livraison et déménagement se commandent dans l'application. Expédition, transport international et stockage se traitent sur demande avec notre équipe, sur WhatsApp.</p>
+      </div>
+    </div>
+    <ol class="services-list wrap">
+      <li class="service lane-grid" data-vehicle="tricycle">
+        <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:50%"></span></div>
+        <article class="service-card reveal" aria-labelledby="sv-livraison">
+          <div class="service-meta"><span class="service-index" aria-hidden="true">01</span><span class="channel channel-app"><i aria-hidden="true"></i>Dans l'application</span></div>
+          <h3 id="sv-livraison">Livraison</h3>
+          <div class="service-body">
+            <p>Colis de quartier à quartier, à Douala, Yaoundé ou Bafoussam. Prix affiché avant la commande, notification à chaque étape jusqu'à la remise.</p>
+            <a class="service-link" href="#telecharger">Commander dans l'app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="service lane-grid" data-vehicle="van">
+        <div class="lane" aria-hidden="true"><span class="road-anchor lane-b" data-road style="top:50%"></span></div>
+        <article class="service-card reveal" aria-labelledby="sv-expedition">
+          <div class="service-meta"><span class="service-index" aria-hidden="true">02</span><span class="channel channel-wa"><i aria-hidden="true"></i>Sur demande · WhatsApp</span></div>
+          <h3 id="sv-expedition">Expédition</h3>
+          <div class="service-body">
+            <p>Envoi de marchandises entre les villes du Cameroun. Notre équipe organise l'enlèvement et la livraison avec vous.</p>
+            <a class="service-link" href="https://wa.me/237657519744?text=Bonjour%20Camelia%20Logistics%2C%20je%20souhaite%20organiser%20une%20exp%C3%A9dition%20entre%20deux%20villes." target="_blank" rel="noopener">Demander sur WhatsApp <span class="visually-hidden">(nouvel onglet)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="service lane-grid" data-vehicle="van">
+        <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:50%"></span></div>
+        <article class="service-card reveal" aria-labelledby="sv-international">
+          <div class="service-meta"><span class="service-index" aria-hidden="true">03</span><span class="channel channel-wa"><i aria-hidden="true"></i>Sur demande · WhatsApp</span></div>
+          <h3 id="sv-international">Transport international</h3>
+          <div class="service-body">
+            <p>Marchandises à l'étranger, formalités et suivi douanier pris en charge de bout en bout.</p>
+            <a class="service-link" href="https://wa.me/237657519744?text=Bonjour%20Camelia%20Logistics%2C%20je%20souhaite%20un%20devis%20de%20transport%20international." target="_blank" rel="noopener">Demander sur WhatsApp <span class="visually-hidden">(nouvel onglet)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="service lane-grid" data-vehicle="dina">
+        <div class="lane" aria-hidden="true"><span class="road-anchor lane-b" data-road style="top:50%"></span></div>
+        <article class="service-card reveal" aria-labelledby="sv-demenagement">
+          <div class="service-meta"><span class="service-index" aria-hidden="true">04</span><span class="channel channel-app"><i aria-hidden="true"></i>Dans l'application</span></div>
+          <h3 id="sv-demenagement">Déménagement</h3>
+          <div class="service-body">
+            <p>Camion adapté et équipe disponible, pour un logement ou un local professionnel. Commandé depuis l'application, prix affiché avant validation.</p>
+            <a class="service-link" href="#telecharger">Commander dans l'app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li class="service lane-grid" data-vehicle="dina">
+        <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:50%"></span></div>
+        <article class="service-card reveal" aria-labelledby="sv-stockage">
+          <div class="service-meta"><span class="service-index" aria-hidden="true">05</span><span class="channel channel-wa"><i aria-hidden="true"></i>Sur demande · WhatsApp</span></div>
+          <h3 id="sv-stockage">Stockage</h3>
+          <div class="service-body">
+            <p>Entreposage court ou long terme dans nos entrepôts sécurisés, avec accès facilité à vos marchandises.</p>
+            <a class="service-link" href="https://wa.me/237657519744?text=Bonjour%20Camelia%20Logistics%2C%20je%20souhaite%20un%20devis%20de%20stockage." target="_blank" rel="noopener">Demander sur WhatsApp <span class="visually-hidden">(nouvel onglet)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== VILLES ===================== -->
+  <section class="cities" id="villes" aria-labelledby="villes-title" data-vehicle="van" data-shot="villes">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-b" data-road style="top:50%"></span></div>
+      <div class="cities-inner">
+        <div class="cities-text reveal">
+          <p class="eyebrow">Zones couvertes</p>
+          <h2 id="villes-title">Trois villes, un même service.</h2>
+          <p class="big-figure"><b>3+</b> villes couvertes</p>
+          <p>Camelia Logistics opère à <strong>Douala</strong>, <strong>Yaoundé</strong> et <strong>Bafoussam</strong>. Dans chaque ville, vous commandez une livraison ou un déménagement depuis l'application&#8239;; les expéditions entre ces villes sont organisées par notre équipe, sur demande.</p>
+        </div>
+        <figure class="cities-map reveal">
+          <svg viewBox="0 0 360 520" role="img" aria-labelledby="map-title" focusable="false">
+            <title id="map-title">Carte stylisée du Cameroun : Douala, Yaoundé et Bafoussam</title>
+            <path class="map-land" d="M16.1,375.1L17.4,371.7L19.9,367.7L23.0,362.5L26.7,356.0L29.2,344.5L30.9,337.3L32.4,330.7L35.2,324.9L37.9,320.9L45.6,313.2L51.3,307.4L54.3,305.1L56.5,303.1L60.0,300.9L63.7,298.2L66.5,293.1L68.9,288.3L70.6,287.3L72.9,286.4L80.0,281.3L84.5,278.1L85.6,279.7L86.4,281.7L87.2,282.6L91.0,283.3L96.1,283.3L99.1,282.6L100.6,280.9L102.4,276.3L103.3,275.4L104.5,275.2L110.1,278.4L114.8,283.0L119.4,287.6L121.7,289.2L122.8,291.0L124.8,299.4L126.1,301.4L128.1,302.3L131.7,301.8L135.4,300.3L138.8,298.2L142.0,295.4L144.2,292.9L145.1,291.0L145.6,284.2L146.4,282.7L149.8,280.0L155.4,275.5L158.5,272.9L158.2,272.0L156.3,269.2L154.4,266.1L156.3,262.9L158.2,260.5L165.1,252.3L165.1,249.6L165.6,246.3L171.2,237.0L174.4,224.6L174.6,222.2L177.9,216.2L181.9,208.6L189.6,207.3L192.6,205.4L196.0,202.0L198.2,198.9L199.3,195.8L200.0,190.1L201.4,183.5L202.2,177.7L204.5,172.3L208.4,169.6L215.1,167.4L216.2,166.3L217.1,162.7L217.9,155.4L218.0,150.9L218.3,149.0L219.3,145.7L225.5,139.7L228.1,130.5L230.6,120.7L237.7,109.0L245.9,97.3L249.8,94.2L253.1,92.7L256.8,92.6L259.4,91.7L268.2,85.9L272.0,83.9L274.8,81.8L275.4,80.1L275.7,77.5L274.8,71.4L276.3,67.0L277.2,60.1L277.7,54.7L277.2,52.9L275.8,50.3L275.7,49.7L273.1,46.4L268.6,44.4L262.4,43.8L259.1,42.6L258.6,39.8L258.3,38.2L258.0,36.4L257.5,32.5L253.4,12L261.1,12L270.6,14.4L272.9,16.3L274.1,23.3L277.4,27.3L283.4,30.6L287.2,37.4L288.6,47.7L291.8,53.8L292.6,54.8L296.3,63.6L297.2,66.3L297.4,71.7L297.1,75.2L298.9,79.7L296.2,87.3L295.2,92.0L294.9,98.4L296.6,110.0L299.4,118.8L302.4,126.1L305.6,131.6L310.9,137.8L316.6,143.4L321.9,147.0L316.9,149.0L307.5,149.2L302.0,148.1L299.4,148.0L296.8,148.8L286.7,149.8L276.3,149.3L266.9,147.9L261.1,148.2L256.6,151.6L253.1,156.7L249.6,160.8L250.9,165.2L253.4,167.7L258.3,173.2L262.7,178.5L265.0,182.1L273.7,189.8L282.2,196.8L283.9,198.0L286.2,199.2L287.6,199.7L292.3,203.7L298.6,210.2L304.5,220.4L308.7,230.8L312.7,240.9L314.6,242.6L317.4,243.7L317.7,245.9L317.6,249.0L316.6,251.7L314.3,255.1L310.0,262.4L304.2,266.5L302.7,268.9L301.7,272.0L300.5,275.1L297.4,281.8L295.2,287.2L292.9,289.0L287.8,297.2L284.2,305.4L283.6,307.6L282.5,309.1L280.8,310.4L274.8,313.0L272.7,314.3L271.0,315.8L269.6,317.5L269.2,319.6L270.6,322.5L272.3,324.9L274.0,325.0L275.5,324.9L276.5,326.3L277.2,327.1L277.2,343.1L275.7,345.5L275.8,346.6L275.1,349.3L274.9,352.4L275.4,353.6L276.6,354.6L278.2,356.8L279.1,361.7L281.1,379.0L282.0,381.7L283.8,383.6L289.2,387.3L294.6,392.3L296.5,395.4L297.4,400.7L299.6,404.7L299.6,406.1L298.6,406.7L296.6,406.7L295.2,407.0L296.3,410.0L299.3,415.2L304.1,420.6L309.2,426.4L313.4,431.2L318.6,436.7L322.8,441.0L327.0,445.4L330.3,446.4L332.6,446.7L333.7,447.6L334.9,449.7L337.1,451.9L339.6,454.8L340.3,457.8L339.3,460.7L340.3,464.8L340.3,465.1L341.1,466.7L340.8,468.1L341.4,473.6L342.7,478.3L344.7,482.4L344.7,482.7L344.4,485.1L341.7,486.8L340.2,489.4L339.7,493.1L340.5,497.5L342.5,502.8L342.7,505.9L341.9,506.3L340.7,507.3L339.3,508L335.7,504.4L331.7,501.9L325.6,497.6L319.6,496.1L311.7,495.8L308.2,496.4L305.9,494.8L302.5,492.9L300.7,492.5L298.0,493.9L296.2,494.0L294.0,493.4L289.5,493.4L289.0,491.0L288.2,490.5L283.4,490.7L282.0,488.7L281.3,488.9L279.4,488.3L275.5,485.4L271.5,487.3L263.0,487.1L252.1,487.2L240.8,487.2L230.6,487.1L220.2,487.0L219.3,484.3L217.1,483.0L213.2,482.8L201.9,483.3L193.2,482.9L190.4,482.6L187.3,481.8L180.0,481.2L171.0,481.7L169.0,481.6L161.9,481.7L145.5,480.9L136.5,481.1L136.6,482.7L136.0,483.9L135.5,486.8L125.6,486.8L112.4,486.8L100.0,486.8L91.7,486.8L77.5,486.8L72.7,484.8L71.3,483.6L71.0,482.1L70.9,481.2L69.8,480.9L70.7,470.8L72.6,462.3L73.4,454.4L76.1,447.5L74.8,440.5L73.0,437.5L64.2,427.7L68.2,424.0L63.0,424.5L61.9,420.8L59.2,416.5L60.8,415.7L62.4,413.3L67.2,414.1L67.0,412.9L62.8,409.2L63.3,407.3L65.0,405.3L64.1,404.4L61.1,406.6L58.9,406.5L57.4,405.1L56.1,404.9L56.9,407.7L55.2,410.2L53.7,411.1L50.9,410.9L48.7,410.3L48.1,408.9L46.1,407.8L40.2,406.0L35.4,403.7L34.3,397.7L32.4,395.2L31.5,392.3L31.0,389.0L31.8,383.8L30.6,383.0L29.2,382.7L27.0,383.0L25.0,382.7L22.7,379.8L20.6,378.8L21.9,383.9L20.5,385.4L16.9,385.0L15.5,383.0L15.2,381.5L16.8,375.2Z"/>
+            <path class="map-route" d="M96.4 343.9C80 368 62 384 65.7 405.6S118 430 143.1 414.3"/>
+            <g class="map-city" transform="translate(96.4 343.9)"><circle r="7"/><text x="14" y="-8">Bafoussam</text></g>
+            <g class="map-city" transform="translate(65.7 405.6)"><circle r="7"/><text x="-14" y="5" text-anchor="end">Douala</text></g>
+            <g class="map-city" transform="translate(143.1 414.3)"><circle r="7"/><text x="14" y="5">Yaoundé</text></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEUX PORTES ===================== -->
+  <section class="doors" id="commencer" aria-labelledby="doors-title" data-shot="portes">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:50%"></span></div>
+      <div>
+        <p class="eyebrow">Commencer</p>
+        <h2 id="doors-title">Vous envoyez, ou vous conduisez&#8239;?</h2>
+        <div class="doors-grid">
+          <article class="door reveal" aria-labelledby="door-client">
+            <h3 id="door-client">Envoyer ou déménager</h3>
+            <p>Téléchargez l'application, décrivez votre besoin, voyez le prix et commandez.</p>
+            <a class="btn btn-primary" href="#telecharger">Télécharger l'application <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+          <article class="door door-dark reveal" aria-labelledby="door-driver">
+            <h3 id="door-driver">Devenir transporteur</h3>
+            <p>Vous avez un véhicule et vos papiers en règle&#8239;? Rejoignez le réseau Camelia Logistics à Douala, Yaoundé ou Bafoussam. Pièce d'identité, permis de conduire et carte grise sont vérifiés avant l'activation de votre compte.</p>
+            <a class="btn btn-light" href="https://wa.me/237657519744?text=Bonjour%20Camelia%20Logistics%2C%20je%20souhaite%20devenir%20transporteur%20partenaire.%20Voici%20mon%20v%C3%A9hicule%20et%20ma%20zone%20d%27activit%C3%A9%20%3A" target="_blank" rel="noopener">Postuler sur WhatsApp <span class="visually-hidden">(nouvel onglet)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DÉVELOPPEURS ===================== -->
+  <section class="devs" id="developpeurs" aria-labelledby="devs-title" data-shot="devs">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-b" data-road style="top:50%"></span></div>
+      <div class="devs-inner">
+        <div class="devs-text reveal">
+          <p class="eyebrow">API Partenaires</p>
+          <h2 id="devs-title">Branchez vos commandes sur Camelia Logistics.</h2>
+          <p>API REST, authentification par clé API, idempotence garantie et webhooks signés HMAC-SHA256 à chaque changement de statut.</p>
+          <a class="btn btn-light" href="api-partenaires.html">Lire la documentation <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="terminal reveal" aria-labelledby="term-cap">
+          <figcaption id="term-cap"><span class="verb">POST</span> /v1/orders</figcaption>
+<pre tabindex="0" aria-label="Exemple de requête de création de commande"><code><span class="c"># Création d'une commande, idempotente via partnerOrderRef</span>
+curl -X POST <span class="s">"https://us-central1-camelia-89667.cloudfunctions.net/partnerApi/v1/orders"</span> \
+  -H <span class="s">"Authorization: Bearer sk_live_VOTRE_CLE_API_SECRETE"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    <span class="k">"partnerOrderRef"</span>: "CMD-2026-00042",
+    <span class="k">"serviceType"</span>: "LIVRAISON",
+    <span class="k">"pickupAddress"</span>: "Entrepôt Zone Industrielle, Douala",
+    <span class="k">"dropoffAddress"</span>: "12 Rue des Jardins, Douala",
+    <span class="k">"packageNature"</span>: "Pièces détachées",
+    <span class="k">"vehicleType"</span>: "Camionnette",
+    <span class="k">"contactName"</span>: "Awa Diop",
+    <span class="k">"contactPhone"</span>: "+237600000000",
+    <span class="k">"additionalDetails"</span>: { <span class="k">"poids_kg"</span>: 40 }
+  }'</span></code></pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AVIS ===================== -->
+  <section class="reviews" id="avis" aria-labelledby="avis-title" data-shot="avis">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-a" data-road style="top:50%"></span></div>
+      <div>
+        <p class="eyebrow">Avis</p>
+        <h2 id="avis-title">Ce qu'en disent nos clients.</h2>
+        <div class="reviews-grid">
+          <figure class="review reveal">
+            <blockquote><p>J'envoie mes colis de Douala à Bafoussam toutes les semaines. Avec Camelia Logistics, c'est devenu simple et fiable. Je ne pourrais plus m'en passer&#8239;!</p></blockquote>
+            <figcaption><b>Jean-Pierre Mbarga</b><span>Commerçant, Douala</span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote><p>Rapide, professionnel et transparent sur les tarifs. J'ai déménagé sans stress. L'équipe est à l'écoute et mon mobilier est arrivé intact.</p></blockquote>
+            <figcaption><b>Mélanie Fotso</b><span>Vendeuse de vêtements</span></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <blockquote><p>J'ai choisi le pick-up pour transporter mes matériaux à Bafoussam. Aucun souci, professionnel&#8239;! Je recommande vivement Camelia Logistics.</p></blockquote>
+            <figcaption><b>Alex Tchoumi</b><span>Artisan, Yaoundé</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq" id="faq" aria-labelledby="faq-title" data-shot="faq">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true"><span class="road-anchor lane-b" data-road style="top:40%"></span></div>
+      <div class="faq-inner">
+        <div class="faq-head">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 id="faq-title">Tout ce qu'il faut savoir.</h2>
+          <p>Une autre question&#8239;? Notre <a href="support/">support</a> répond 24/7 par email et WhatsApp.</p>
+        </div>
+        <div class="faq-list">
+        <details class="faq-item">
+          <summary><span>Comment fonctionne l'application Camelia Logistics&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Vous décrivez votre besoin (type de service, adresses, marchandise) depuis l'application. Le prix est calculé automatiquement selon la distance, le type de véhicule et le type de service, et affiché avant que vous commandiez. Un chauffeur vérifié disponible à proximité accepte la course, puis vous recevez une notification à chaque étape jusqu'à la livraison.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Dans quelles villes Camelia Logistics est-elle disponible&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Le service est actif à Douala, Yaoundé et Bafoussam. Les expéditions entre ces villes sont organisées par notre équipe, sur demande via WhatsApp.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment sont calculés les tarifs&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Le prix est calculé automatiquement selon la distance, le type de véhicule et le type de service. Le montant est affiché avant que vous commandiez, sans frais cachés.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment suivre ma commande&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>L'application affiche l'avancement étape par étape (commande reçue, chauffeur assigné, colis récupéré, en route, livré) et vous envoie une notification à chaque changement.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Quels moyens de paiement sont acceptés&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Le paiement se fait par Mobile Money dans l'application, avec Orange Money ou MTN Mobile Money, à la livraison&#8239;: quand vous confirmez avoir reçu votre colis.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment les transporteurs sont-ils vérifiés&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Avant l'activation d'un compte transporteur, nous contrôlons sa pièce d'identité, son permis de conduire et la carte grise du véhicule. À la collecte puis à la livraison, le chauffeur prend une photo du colis.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment créer un compte&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Depuis l'application, avec votre numéro de téléphone et votre adresse email, ou directement avec votre compte Google.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Puis-je annuler une commande&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Oui, depuis l'application, tant que la course n'est pas terminée. Des frais peuvent s'appliquer selon l'avancement&#8239;; ils sont affichés avant la confirmation de l'annulation.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>L'application est-elle disponible sur iPhone&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Oui. Camelia Logistics est disponible sur l'App Store et sur Google Play.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment supprimer mon compte et mes données&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>La suppression est possible directement depuis les paramètres de l'application, ou en nous contactant. Le détail de la procédure est expliqué sur notre <a href="account-deletion/">page dédiée</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Comment devenir transporteur partenaire&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Contactez-nous via WhatsApp ou email avec vos informations (véhicule, zone d'activité)&#8239;; notre équipe vous accompagne pour l'intégration au réseau.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Que faire en cas de problème avec ma livraison&#8239;?</span><i aria-hidden="true"></i></summary>
+          <p>Notre support est disponible 24/7 par email ou WhatsApp. Consultez notre <a href="support/">page support</a> pour les coordonnées et l'assistance.</p>
+        </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ARRIVÉE ===================== -->
+  <section class="arrival" id="telecharger" aria-labelledby="arrival-title" data-shot="arrival">
+    <div class="wrap lane-grid">
+      <div class="lane" aria-hidden="true">
+        <span class="road-anchor arrival-anchor" data-road data-end></span>
+        <span class="moment moment-arrival" data-lottie="assets/lottie/popper.lottie"></span>
+      </div>
+      <div class="arrival-inner">
+        <div class="arrival-text">
+          <p class="eyebrow">Arrivée</p>
+          <h2 id="arrival-title">Téléchargez l'application.</h2>
+          <p>Commandez depuis votre téléphone en quelques secondes. Prix affiché avant la commande, notification à chaque étape, paiement Mobile Money à la livraison.</p>
+          <div class="store-buttons">
+            <a class="btn btn-primary" href="https://apps.apple.com/cm/app/camelia-logistics/id6766570890" target="_blank" rel="noopener" aria-label="Télécharger sur l'App Store (nouvel onglet)">App Store <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.camelia.logistics" target="_blank" rel="noopener" aria-label="Télécharger sur Google Play (nouvel onglet)">Google Play <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <div class="arrival-qr">
+          <figure>
+            <img src="assets/img/qr-app-store.svg" width="132" height="132" loading="lazy" alt="QR code vers Camelia Logistics sur l'App Store">
+            <figcaption>App Store</figcaption>
+          </figure>
+          <figure>
+            <img src="image/badges/playstore-qr.svg" width="132" height="132" loading="lazy" alt="QR code vers Camelia Logistics sur Google Play">
+            <figcaption>Google Play</figcaption>
+          </figure>
+          <p class="qr-note">Scannez pour télécharger</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./">Camelia <span>Logistics</span></a>
+      <p>Votre partenaire de confiance pour le transport au Cameroun.</p>
+      <ul class="socials">
+        <li><a href="https://www.facebook.com/p/Camelia-logistics-100085180665945/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@camelia.logistics" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://wa.me/237657519744" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <nav aria-labelledby="f-nav">
+      <h2 id="f-nav">Navigation</h2>
+      <ul>
+        <li><a href="./">Accueil</a></li>
+        <li><a href="#trajet">Le trajet</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#villes">Villes</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#telecharger">Télécharger</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-legal">
+      <h2 id="f-legal">Légal</h2>
+      <ul>
+        <li><a href="legal.html">À propos</a></li>
+        <li><a href="privacy-policy/">Politique de confidentialité</a></li>
+        <li><a href="terms-of-service/">Conditions d'utilisation</a></li>
+        <li><a href="account-deletion/">Suppression de compte</a></li>
+        <li><a href="support/">Support</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-dev">
+      <h2 id="f-dev">Développeurs</h2>
+      <ul>
+        <li><a href="api-partenaires.html">API Partenaires</a></li>
+        <li><a href="api-partenaires.html#webhooks">Webhooks</a></li>
+        <li><a href="mailto:camelialogisticss@gmail.com?subject=Devenir%20partenaire%20API">Devenir partenaire API</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <address>
+        Entrée Casa, Douala, Cameroun<br>
+        <a href="tel:+237657519744">+237 6 57 51 97 44</a><br>
+        <a href="mailto:camelialogisticss@gmail.com">camelialogisticss@gmail.com</a>
+      </address>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-year>2026</span> Camelia Logistics SARL. Tous droits réservés.</p>
+    <p>Design par Maximilien Pele</p>
+  </div>
+</footer>
+
+<div class="status-pill" role="status" aria-live="polite">
+  <i aria-hidden="true"></i><span class="status-text">Défilez pour démarrer</span><small class="status-step">0/5</small>
+</div>
+
 </body>
 </html>

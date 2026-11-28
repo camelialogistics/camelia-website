@@ -1,0 +1,16 @@
+{
+  "name": "Camelia Logistics",
+  "short_name": "Camelia",
+  "description": "Livraison, déménagement et transport au Cameroun : prix affiché avant la commande, paiement Mobile Money à la livraison.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0E0E10",
+  "theme_color": "#0E0E10",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
