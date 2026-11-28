@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camelia · prototype « le trajet »</title>
+<meta name="description" content="Prototype de direction pour le site Camelia Logistics : le défilement de la page est une livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E0E10; --paper:#FFFFFF; --mist:#F4F4F6; --line:#E7E7EB; --muted:#5B5B63;
+  --indigo:#4818F0; --sky:#30B4FC; --magenta:#C018D8; --yellow:#FCC00C; --green:#48D818; --red:#FC3018;
+  --display:'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --body:'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* ---------- Navigation (s'inverse seule sur fond noir ou blanc) ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+  padding:22px clamp(20px,4vw,48px);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.nav a{pointer-events:auto;text-decoration:none}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand span{font-weight:400;opacity:.7}
+.nav-link{font-size:14px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* ---------- Le trajet : route, véhicule, arrêts ---------- */
+.journey{position:relative}
+.road{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none;mix-blend-mode:difference;overflow:visible}
+.road path{fill:none;stroke:#fff;stroke-linecap:round}
+.road-band{stroke-width:56;stroke-opacity:.07}
+.road-center{stroke-width:2;stroke-opacity:.35;stroke-dasharray:10 14}
+.road-progress{stroke-width:3}
+
+.vehicle{display:none;position:absolute;top:0;left:0;z-index:4;pointer-events:none;will-change:transform}
+.js .vehicle{display:block}
+.vehicle svg{display:block;width:150px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+.vehicle .speed{opacity:var(--speed,0);transition:opacity .25s}
+.vehicle .tread{stroke-dashoffset:var(--tread,0)}
+
+.start-pin{display:none;position:absolute;top:0;left:0;z-index:3;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  padding:7px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;transition:opacity .4s}
+.js .start-pin{display:inline-flex}
+.start-pin::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.start-pin.gone{opacity:0}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:#fff;display:flex;align-items:center;
+  padding:120px clamp(20px,4vw,48px) 170px}
+.hero-inner{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,13vw,176px);line-height:.9;letter-spacing:-.045em;margin:0 0 30px}
+h1 .line{display:block;overflow:hidden;padding-bottom:.07em}
+h1 .word{display:inline-block}
+h1 .dot{color:var(--indigo)}
+.sub{max-width:540px;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:rgba(255,255,255,.72)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;
+  font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;font-size:14px;color:rgba(255,255,255,.55)}
+.facts b{color:#fff;font-weight:700;margin-right:6px}
+.scroll-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;
+  align-items:center;gap:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(#fff,transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Arrêts ---------- */
+.steps{position:relative;background:var(--paper);padding:0 clamp(20px,4vw,48px)}
+.step{position:relative;max-width:1240px;margin:0 auto;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+.step.is-right .rail{order:2}
+.rail{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.numeral{font-family:var(--display);font-weight:800;font-size:clamp(180px,24vw,360px);line-height:.8;letter-spacing:-.06em;
+  color:#F3F3F5;user-select:none;transition:color .6s}
+.step.is-reached .numeral{color:#ECECEF}
+.stop{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);
+  transform:translate(-50%,-50%);z-index:3;transition:background .35s,border-color .35s}
+.stop::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--c);opacity:0}
+.stop.is-on{background:var(--c);border-color:var(--c)}
+.stop.is-on::after{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+
+.content{position:relative;z-index:2}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.label i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.content h2{font-family:var(--display);font-weight:650;font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 18px;max-width:560px}
+.content p{font-size:17px;line-height:1.7;color:#45454D;max-width:480px}
+
+.ui{margin-top:32px;max-width:370px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.22)}
+.ui-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.ui-row:first-of-type{border-top:0}
+.ui-row span{color:var(--muted)}
+.ui-row b{font-weight:700}
+.route{display:grid;grid-template-columns:14px 1fr;gap:4px 12px;align-items:center;font-size:14px;font-weight:600;padding-bottom:14px}
+.route .pa{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.route .pb{width:12px;height:12px;border-radius:3px;border:2px solid var(--ink)}
+.route .bar{width:2px;height:18px;background:var(--line);margin-left:5px}
+.check{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.check svg{width:16px;height:16px}
+.ui-btn{margin-top:14px;height:48px;border-radius:14px;background:var(--indigo);color:#fff;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center}
+.driver{display:flex;align-items:center;gap:14px;padding-bottom:14px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.avatar svg{width:22px;height:22px}
+.driver b{display:block;font-size:16px}
+.driver small{color:var(--muted);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--mist)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+.step.is-teaser .content{opacity:.4}
+
+/* Apparition du texte à l'approche */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Fin du prototype ---------- */
+.finale{position:relative;z-index:2;background:var(--ink);color:#fff;padding:22vh clamp(20px,4vw,48px)}
+.finale-inner{max-width:1240px;margin:0 auto}
+.finale h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.04em;margin:18px 0 22px}
+.finale p{max-width:560px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.7)}
+.finale .label{color:rgba(255,255,255,.55)}
+footer{background:var(--ink);color:rgba(255,255,255,.45);font-size:13px;padding:28px clamp(20px,4vw,48px);border-top:1px solid rgba(255,255,255,.08)}
+
+/* ---------- Statut, comme le ruban de l'app ---------- */
+.status{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 18px 10px 14px;
+  font-size:13px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);white-space:nowrap}
+.js .status{display:flex}
+.status i{width:9px;height:9px;border-radius:50%;background:#fff;transition:background .3s}
+.status small{color:rgba(255,255,255,.45);font-weight:600}
+.status.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:translateX(-50%) scale(.92)}100%{transform:translateX(-50%) scale(1)}}
+
+/* ---------- Mobile ---------- */
+@media (max-width:767px){
+  .step{display:block;min-height:auto;padding:0 0 0 72px;margin-bottom:26vh}
+  .step:first-child{padding-top:16vh}
+  .rail{position:absolute;left:0;top:0;bottom:0;width:56px}
+  .step:first-child .rail{top:16vh}
+  .numeral{display:none}
+  .stop{left:28px;top:10px}
+  .content h2{font-size:34px}
+  .content p{font-size:16px}
+  .vehicle svg{width:86px}
+  .road-band{stroke-width:34}
+  .scroll-hint{display:none}
+  .facts{margin-top:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .stop.is-on::after,.scroll-hint::after,.status.pop{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#">Camelia <span>Logistics</span></a>
+  <a class="nav-link" href="#telecharger">Télécharger l'app</a>
+</header>
+
+<main class="journey" id="journey">
+  <!-- La route est dessinée en JS à partir de la position réelle des arrêts -->
+  <svg class="road" aria-hidden="true">
+    <path class="road-band"/>
+    <path class="road-center"/>
+    <path class="road-progress"/>
+  </svg>
+
+  <!-- Tricycle de livraison vu de dessus, orienté vers la droite -->
+  <div class="vehicle" aria-hidden="true">
+    <svg viewBox="-34 0 178 72">
+      <g class="speed" stroke="#9A9AA2" stroke-width="2.5" stroke-linecap="round">
+        <line x1="-30" y1="20" x2="-10" y2="20"/>
+        <line x1="-24" y1="36" x2="-4" y2="36"/>
+        <line x1="-30" y1="52" x2="-10" y2="52"/>
+      </g>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="1">
+        <rect x="14" y="0" width="26" height="10" rx="3" fill="#0E0E10"/>
+        <rect x="14" y="62" width="26" height="10" rx="3" fill="#0E0E10"/>
+        <rect x="68" y="31" width="44" height="10" rx="4" fill="#0E0E10"/>
+        <rect x="108" y="31" width="28" height="10" rx="3" fill="#0E0E10"/>
+      </g>
+      <g class="tread" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 4">
+        <line x1="16" y1="5" x2="38" y2="5"/>
+        <line x1="16" y1="67" x2="38" y2="67"/>
+        <line x1="110" y1="36" x2="134" y2="36"/>
+      </g>
+      <rect x="4" y="7" width="66" height="58" rx="7" fill="#fff"/>
+      <rect x="4" y="30" width="66" height="12" fill="#4818F0"/>
+      <line x1="37" y1="9" x2="37" y2="63" stroke="#0E0E10" stroke-opacity=".2" stroke-width="1.5"/>
+      <rect x="4" y="7" width="66" height="58" rx="7" fill="none" stroke="#0E0E10" stroke-width="2.5"/>
+      <ellipse cx="80" cy="36" rx="10" ry="19" fill="#1C1C20" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <path d="M84 22 L98 17 M84 50 L98 55" stroke="#1C1C20" stroke-width="6" stroke-linecap="round"/>
+      <line x1="100" y1="13" x2="100" y2="59" stroke="#0E0E10" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="82" cy="36" r="11" fill="#0E0E10" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+      <path d="M88 30 a8 8 0 0 1 0 12" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="139" cy="36" r="2.5" fill="#FCC00C"/>
+    </svg>
+  </div>
+  <div class="start-pin" aria-hidden="true">Départ</div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>
+        <span class="line"><span class="word">Votre</span> <span class="word">colis</span></span>
+        <span class="line"><span class="word">prend</span> <span class="word">la</span> <span class="word">route<span class="dot">.</span></span></span>
+      </h1>
+      <p class="sub fade">Colis, déménagement, expédition : commandez un transporteur vérifié, voyez le prix avant de valider et payez par Mobile Money à la livraison.</p>
+      <div class="ctas fade">
+        <a class="btn btn-primary" href="https://apps.apple.com/cm/app/camelia-logistics/id6766570890" target="_blank" rel="noopener">App Store
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.camelia.logistics" target="_blank" rel="noopener">Google Play
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="facts fade">
+        <span><b>2024</b>fondée à Douala</span>
+        <span><b>24/7</b>support client</span>
+        <span><b>95 %</b>livraisons à l'heure</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARRÊTS ===== -->
+  <section class="steps" aria-label="Le parcours d'une livraison">
+
+    <article class="step">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">01</span>
+        <span class="stop" style="--c:var(--sky)" data-status="Commande reçue" data-color="#30B4FC"></span>
+      </div>
+      <div class="content reveal" style="--c:var(--sky)">
+        <span class="label"><i></i>01 · Commande reçue</span>
+        <h2>Vous commandez. Le prix est déjà là.</h2>
+        <p>Posez l'épingle sur la carte, décrivez le colis, choisissez le véhicule. Le prix total s'affiche avant que vous validiez : pas de négociation, pas de surprise.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="route">
+            <span class="pa"></span><span>Akwa, Douala</span>
+            <span class="bar"></span><span></span>
+            <span class="pb"></span><span>Bonamoussadi, Douala</span>
+          </div>
+          <div class="ui-row"><span>Véhicule</span><b>Tricycle</b></div>
+          <div class="ui-row"><span>Prix total</span>
+            <span class="check" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="#48D818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Affiché avant validation</span></div>
+          <div class="ui-btn">Commander</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step is-right">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">02</span>
+        <span class="stop" style="--c:var(--magenta)" data-status="Chauffeur assigné" data-color="#C018D8"></span>
+      </div>
+      <div class="content reveal" style="--c:var(--magenta)">
+        <span class="label"><i></i>02 · Chauffeur assigné</span>
+        <h2>Un transporteur vérifié accepte la course.</h2>
+        <p>Le chauffeur disponible le plus proche prend la commande. Sa pièce d'identité, son permis et sa carte grise ont été contrôlés avant qu'il puisse rouler pour Camelia.</p>
+        <div class="ui" aria-hidden="true">
+          <div class="driver">
+            <span class="avatar"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+            <div><b>Votre chauffeur</b><small>Tricycle · à proximité</small></div>
+            <span class="chip" style="--c:var(--magenta)"><i></i>Course acceptée</span>
+          </div>
+          <div class="ui-row"><span>Pièce d'identité</span><span class="check" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="#48D818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Vérifiée</span></div>
+          <div class="ui-row"><span>Permis de conduire</span><span class="check" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="#48D818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Vérifié</span></div>
+          <div class="ui-row"><span>Carte grise</span><span class="check" style="color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="#48D818" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Vérifiée</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step is-teaser">
+      <div class="rail">
+        <span class="numeral" aria-hidden="true">03</span>
+        <span class="stop" style="--c:var(--yellow)" data-status="Colis récupéré" data-color="#FCC00C"></span>
+      </div>
+      <div class="content reveal" style="--c:var(--yellow)">
+        <span class="label"><i></i>03 · Colis récupéré</span>
+        <h2>La suite du trajet…</h2>
+        <p>En route, livré, puis paiement Mobile Money : les arrêts suivants reprennent le même principe.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="finale" id="telecharger">
+    <div class="finale-inner">
+      <span class="label">Prototype · direction « le trajet »</span>
+      <h2>Fin du prototype.</h2>
+      <p>Le hero et les deux premiers arrêts. Dans la version complète, le véhicule change selon le service (tricycle, fourgonnette, camion Dina) et le trajet se termine ici, sur le téléchargement de l'application.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Camelia Logistics · prototype de direction artistique</footer>
+
+<div class="status" role="status" aria-live="polite"><i></i><span class="status-text">Défilez pour démarrer</span><small class="status-step">0/5</small></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = !!window.gsap;
+  document.documentElement.classList.add('js');
+
+  var wrap = document.getElementById('journey');
+  var hero = wrap.querySelector('.hero');
+  var svg = wrap.querySelector('.road');
+  var paths = svg.querySelectorAll('path');
+  var prog = svg.querySelector('.road-progress');
+  var vehicle = wrap.querySelector('.vehicle');
+  var pin = wrap.querySelector('.start-pin');
+  var stopEls = Array.prototype.slice.call(wrap.querySelectorAll('.stop'));
+  var statusEl = document.querySelector('.status');
+  var statusDot = statusEl.querySelector('i');
+  var statusText = statusEl.querySelector('.status-text');
+  var statusStep = statusEl.querySelector('.status-step');
+
+  var samples = [], total = 0, stopLens = [], prevLen = 0, current = -1;
+  var state = { len: 0 };
+
+  // Position du centre d'un élément, relative au conteneur du trajet
+  function rel(el) {
+    var r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2 };
+  }
+
+  // Construit la route : courbes de Bézier dont les points de contrôle sont verticaux,
+  // ce qui garantit une route qui descend toujours (une seule position par hauteur).
+  function build() {
+    var W = wrap.clientWidth, H = wrap.scrollHeight;
+    var mobile = W < 768, hh = hero.offsetHeight;
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+
+    var start = mobile ? { x: 28, y: hh - 110 } : { x: W * 0.76, y: hh * 0.74 };
+    var pts = [start].concat(stopEls.map(rel));
+    var anchors = [pts[0]];
+    for (var i = 1; i < pts.length; i++) {
+      if (mobile) anchors.push({ x: 46, y: (pts[i - 1].y + pts[i].y) / 2 }); // léger virage
+      anchors.push(pts[i]);
+    }
+    var d = 'M' + anchors[0].x + ',' + anchors[0].y;
+    for (var j = 1; j < anchors.length; j++) {
+      var a = anchors[j - 1], b = anchors[j], k = (b.y - a.y) * 0.5;
+      d += ' C' + a.x + ',' + (a.y + k) + ' ' + b.x + ',' + (b.y - k) + ' ' + b.x + ',' + b.y;
+    }
+    paths.forEach(function (p) { p.setAttribute('d', d); });
+    total = prog.getTotalLength();
+    prog.style.strokeDasharray = total;
+
+    // Échantillons (longueur, x, y) pour retrouver vite la position à une hauteur donnée
+    samples = [];
+    var N = Math.max(400, Math.round(total / 6));
+    for (var s = 0; s <= N; s++) {
+      var l = total * s / N, pt = prog.getPointAtLength(l);
+      var y = samples.length ? Math.max(pt.y, samples[samples.length - 1].y) : pt.y;
+      samples.push({ l: l, x: pt.x, y: y });
+    }
+    stopLens = pts.slice(1).map(function (p) {
+      var best = 0, bd = Infinity;
+      samples.forEach(function (sm) {
+        var dd = (sm.x - p.x) * (sm.x - p.x) + (sm.y - p.y) * (sm.y - p.y);
+        if (dd < bd) { bd = dd; best = sm.l; }
+      });
+      return best;
+    });
+
+    pin.style.transform = 'translate(' + (start.x + (mobile ? 26 : 50)) + 'px,' + start.y + 'px) translateY(-50%)';
+    state.len = target();
+    render();
+  }
+
+  function lenAtY(y) {
+    if (!samples.length) return 0;
+    if (y <= samples[0].y) return 0;
+    var last = samples[samples.length - 1];
+    if (y >= last.y) return total;
+    var lo = 0, hi = samples.length - 1;
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (samples[mid].y <= y) lo = mid; else hi = mid; }
+    var a = samples[lo], b = samples[hi], t = b.y === a.y ? 0 : (y - a.y) / (b.y - a.y);
+    return a.l + t * (b.l - a.l);
+  }
+
+  // Le véhicule suit la hauteur de lecture : 62 % de l'écran
+  function target() {
+    var top = wrap.getBoundingClientRect().top + window.scrollY;
+    return lenAtY(window.scrollY + window.innerHeight * 0.62 - top);
+  }
+
+  var STATUS = [{ t: 'Défilez pour démarrer', c: '#FFFFFF' }].concat(stopEls.map(function (el) {
+    return { t: el.dataset.status, c: el.dataset.color };
+  }));
+  function setStatus(i) {
+    if (i === current) return;
+    current = i;
+    statusText.textContent = STATUS[i].t;
+    statusDot.style.background = STATUS[i].c;
+    statusStep.textContent = i + '/5';
+    statusEl.classList.remove('pop'); void statusEl.offsetWidth; statusEl.classList.add('pop');
+  }
+
+  function render() {
+    var L = Math.max(0, Math.min(total, state.len));
+    var p = prog.getPointAtLength(L);
+    var p1 = prog.getPointAtLength(Math.max(0, L - 3));
+    var p2 = prog.getPointAtLength(Math.min(total, L + 3));
+    var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+    vehicle.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) translate(-50%,-50%) rotate(' + ang + 'deg)';
+    prog.style.strokeDashoffset = total - L;
+
+    var speed = reduce ? 0 : Math.min(1, Math.abs(L - prevLen) / 5);
+    prevLen = L;
+    vehicle.style.setProperty('--speed', speed.toFixed(2));
+    vehicle.style.setProperty('--tread', (-L * 0.6).toFixed(1));
+    pin.classList.toggle('gone', L > 30);
+
+    var reached = 0;
+    stopLens.forEach(function (sl, i) {
+      var on = L >= sl - 6;
+      stopEls[i].classList.toggle('is-on', on);
+      stopEls[i].closest('.step').classList.toggle('is-reached', on);
+      if (on) reached = i + 1;
+    });
+    setStatus(reached);
+  }
+
+  var setLen = (hasGsap && !reduce)
+    ? gsap.quickTo(state, 'len', { duration: 0.8, ease: 'power3.out', onUpdate: render })
+    : function (v) { state.len = v; render(); };
+
+  window.addEventListener('scroll', function () { setLen(target()); }, { passive: true });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+  window.addEventListener('load', build);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  build();
+
+  // Apparition des blocs de texte
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Entrée du hero : le texte reste lisible sans JS, l'animation ne fait que l'embellir
+  if (hasGsap && !reduce) {
+    gsap.from('h1 .word', { yPercent: 110, duration: 1.05, ease: 'power4.out', stagger: 0.07, delay: 0.1 });
+    gsap.from('.hero .fade', { opacity: 0, y: 18, duration: 0.8, ease: 'power2.out', stagger: 0.09, delay: 0.45 });
+    gsap.from('.vehicle svg', { opacity: 0, scale: 0.6, duration: 0.9, ease: 'back.out(1.7)', delay: 0.7 });
+  }
+})();
+</script>
+</body>
+</html>
