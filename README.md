@@ -61,7 +61,8 @@ VPS relaie ce chemin, et lui seul (dépôt backend, `deploy/nginx/conf.d/30-*.co
 `docs/specs/07-api.md` § 7.6.6.
 
 - Le jeton est dans le fragment (`#…`) : il n'arrive pas dans les journaux avec l'adresse de la page.
-- La page n'affiche jamais le code de remise, le prix ni un numéro complet : le lien circule.
+- La page n'affiche jamais le code de remise ni un numéro complet : le lien circule. Le total ne s'affiche que tant
+  que le paiement est ouvert.
 - Avec `python3 -m http.server`, l'API n'est pas relayée : la page affiche « Aucune livraison ».
 
 ## Déploiement

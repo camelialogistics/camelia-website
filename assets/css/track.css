@@ -42,6 +42,7 @@
 .track-pay h2 { font-size: 26px; }
 .track-pay p { margin-top: 14px; line-height: 1.65; color: var(--text-soft); }
 .track-pay .track-small { font-size: 14.5px; color: var(--muted); }
+.track-pay .track-small strong { color: var(--ink); white-space: nowrap; }
 .track-pay .btn { width: 100%; margin-top: 22px; }
 .track-pay .track-notice { font-weight: 600; color: var(--ink); }
 .track-pay .track-notice:empty { display: none; }

@@ -2,8 +2,8 @@
    Lit GET /v1/track/<jeton>/ et GET|POST /v1/track/<jeton>/pay/, relayés vers l'API par le nginx
    du site. Contrat : dépôt backend, docs/specs/07-api.md § 7.6.6.
 
-   Le lien circule : cette page n'affiche jamais le code de remise, le prix ou un numéro complet,
-   et n'envoie aucun numéro ni montant. Aucune connexion permanente : on relit par de simples GET. */
+   Le lien circule : cette page n'affiche jamais le code de remise ou un numéro complet,
+   ne montre le total que tant qu'il reste à payer, et n'envoie aucun numéro ni montant. Aucune connexion permanente : on relit par de simples GET. */
 (function () {
   'use strict';
 
@@ -83,6 +83,9 @@
   /* ---------- Paiement ---------- */
   var BEFORE_PAYMENT = ['searching_driver', 'awaiting_fee_payment', 'driver_assigned', 'driver_en_route_pickup', 'picked_up'];
 
+  var francs = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+  var total = ''; // « 4 345 FCFA », ou vide quand il n'y a rien à payer.
+
   function payCard(title, text) {
     $('track-pay-t').textContent = title;
     $('track-pay-text').textContent = text;
@@ -98,6 +101,8 @@
     if (!pay) return;
 
     if (pay.payable) {
+      total = francs.format(pay.amount) + '\u00a0FCFA';
+      $('track-pay-total').textContent = total;
       var phone = 'le numéro Mobile Money finissant par ' + pay.payer_phone.replace(/\D/g, '');
       if (pay.payment_state === 'pending') {
         payCard('Validez le paiement', 'Une demande de paiement est partie vers ' + phone + '. Validez-la sur ce téléphone.');
@@ -121,7 +126,7 @@
   function setButton(resend) {
     var btn = $('track-pay-btn');
     btn.disabled = false;
-    btn.textContent = resend ? 'Renvoyer la demande' : 'Payer';
+    btn.textContent = resend ? 'Renvoyer la demande' : 'Payer ' + total;
   }
 
   function notice(text) { $('track-pay-notice').textContent = text; }
