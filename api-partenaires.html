@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API Partenaires : créer des commandes — Camelia Logistics</title>
-<meta name="description" content="API REST Camelia Logistics pour les entreprises : créez et suivez vos commandes de transport, clé API, idempotence, webhooks signés HMAC-SHA256.">
+<meta name="description" content="API REST Camelia Logistics pour les entreprises : créez, suivez et faites payer vos livraisons. Clé API, commandes sans doublon, webhooks signés HMAC-SHA256.">
 <link rel="canonical" href="https://camelia-logistics.com/api-partenaires.html">
 <meta name="theme-color" content="#0E0E10">
 
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Camelia Logistics">
 <meta property="og:url" content="https://camelia-logistics.com/api-partenaires.html">
 <meta property="og:title" content="API Partenaires : créer des commandes — Camelia Logistics">
-<meta property="og:description" content="API REST Camelia Logistics pour les entreprises : créez et suivez vos commandes de transport, clé API, idempotence, webhooks signés HMAC-SHA256.">
+<meta property="og:description" content="API REST Camelia Logistics pour les entreprises : créez, suivez et faites payer vos livraisons. Clé API, commandes sans doublon, webhooks signés HMAC-SHA256.">
 <meta property="og:image" content="https://camelia-logistics.com/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Camelia Logistics — Votre colis prend la route.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="API Partenaires : créer des commandes — Camelia Logistics">
-<meta name="twitter:description" content="API REST Camelia Logistics pour les entreprises : créez et suivez vos commandes de transport, clé API, idempotence, webhooks signés HMAC-SHA256.">
+<meta name="twitter:description" content="API REST Camelia Logistics pour les entreprises : créez, suivez et faites payer vos livraisons. Clé API, commandes sans doublon, webhooks signés HMAC-SHA256.">
 <meta name="twitter:image" content="https://camelia-logistics.com/assets/img/og-cover.jpg">
 
 <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
@@ -104,8 +104,8 @@
         <ol><li><a href="./">Accueil</a></li><li aria-current="page">API Partenaires</li></ol>
       </nav>
       <h1>API Partenaires</h1>
-      <p class="chapo">Créez et suivez des commandes de transport directement depuis votre système d'information. Authentification par clé API, idempotence garantie, notifications de statut à chaque changement, via webhooks signés.</p>
-      <p class="doc-meta">Documentation développeurs · Version 1 (v1) · REST / JSON</p>
+      <p class="chapo">Créez, suivez et faites payer vos livraisons depuis votre propre système. Une clé API, des commandes sans doublon et un webhook signé à chaque changement de statut.</p>
+      <p class="doc-meta">Documentation développeurs · Version 2 · Décembre 2026</p>
     </div>
   </header>
 
@@ -113,12 +113,16 @@
     <nav class="doc-toc" aria-labelledby="toc-title">
       <p class="doc-toc-title" id="toc-title">Sommaire</p>
       <ol>
+        <li><a href="#parcours">Le parcours</a></li>
         <li><a href="#auth">Authentification</a></li>
+        <li><a href="#devis">Estimer un prix</a></li>
         <li><a href="#creer">Créer une commande</a></li>
-        <li><a href="#consulter">Consulter</a></li>
-        <li><a href="#lister">Lister les commandes</a></li>
+        <li><a href="#consulter">Suivre et lister</a></li>
+        <li><a href="#payer">Paiement et code</a></li>
+        <li><a href="#annuler">Annuler, relancer, frais</a></li>
         <li><a href="#statuts">Statuts</a></li>
         <li><a href="#webhooks">Webhooks</a></li>
+        <li><a href="#erreurs">Erreurs</a></li>
         <li><a href="#bonnes-pratiques">Bonnes pratiques</a></li>
         <li><a href="#devenir-partenaire">Devenir partenaire</a></li>
       </ol>
@@ -127,122 +131,292 @@
       <ol class="flow" aria-label="Principe de l'API">
         <li>Votre système</li><li>API sécurisée</li><li>Camelia Logistics</li><li>Livraison suivie</li>
       </ol>
+      <section id="parcours" aria-labelledby="parcours-t">
+        <h2 id="parcours-t">Le parcours d'une commande</h2>
+        <p>Toutes les routes sont sous <code>https://api.camelia-logistics.com/v1/</code>, en HTTPS, et <strong>se terminent par une barre oblique</strong>.</p>
+        <ol class="doc-steps">
+            <li><strong>Vous créez la commande.</strong> Camelia calcule le prix et cherche un chauffeur.</li>
+            <li><strong>Le chauffeur collecte le colis.</strong> Un webhook vous signale chaque changement de statut.</li>
+            <li><strong>Le colis part&#8239;: statut <code>in_transit</code>.</strong> Le paiement s'ouvre. Vous l'appelez depuis votre système, ou votre client paie depuis la page de suivi.</li>
+            <li><strong>Le payeur valide sur son téléphone.</strong> Vous recevez le webhook <code>order.payment_confirmed</code>.</li>
+            <li><strong>Vous lisez le code de remise</strong> et vous le transmettez au destinataire.</li>
+            <li><strong>Le destinataire donne le code au livreur</strong> et reçoit son colis.</li>
+        </ol>
+        <p class="note">Sans paiement, pas de code, et sans code, le livreur ne remet pas le colis. Prévoyez l'étape du paiement dans votre intégration.</p>
+        <p>La référence technique complète, générée depuis l'API, est au format OpenAPI&#8239;: <a href="https://api.camelia-logistics.com/api/docs/">api.camelia-logistics.com/api/docs/</a>, rubrique « Partenaire ».</p>
+      </section>
       <section id="auth" aria-labelledby="auth-t">
         <h2 id="auth-t">Authentification</h2>
-        <p>Chaque entreprise partenaire reçoit une <strong>clé API secrète</strong> (format <code>sk_live_...</code>), générée une seule fois par un administrateur Camelia Logistics. Elle doit accompagner chaque requête dans l'en-tête HTTP <code>Authorization</code> :</p>
-
+        <p>Camelia vous remet une <strong>clé API secrète</strong>, au format <code>préfixe.secret</code>. Elle accompagne chaque requête dans l'en-tête <code>X-API-Key</code>&#8239;:</p>
         <div class="code-block">
             <div class="code-head">
                 <span>En-tête HTTP</span>
                 <button class="copy-btn" type="button">Copier</button>
             </div>
-            <pre tabindex="0"><code>Authorization: Bearer sk_live_VOTRE_CLE_API_SECRETE</code></pre>
+            <pre tabindex="0"><code>X-API-Key: VOTRE_CLE_API</code></pre>
         </div>
-
-        <p class="note">La clé n'est affichée qu'une seule fois, au moment de sa création ou d'une rotation. Conservez-la dans un coffre-fort de secrets — jamais en clair dans un dépôt de code. Toutes les requêtes doivent être faites en <strong>HTTPS</strong>.</p>
-
-        <h3>Codes d'erreur d'authentification</h3>
-        <div class="table-wrap" tabindex="0">
-            <table class="doc-table">
-                <thead><tr><th>HTTP</th><th>Erreur</th><th>Cause</th></tr></thead>
-                <tbody>
-                    <tr><td><code>401</code></td><td><code>unauthorized</code></td><td>En-tête <code>Authorization</code> manquant ou clé invalide</td></tr>
-                    <tr><td><code>403</code></td><td><code>forbidden</code></td><td>Compte partenaire suspendu</td></tr>
-                    <tr><td><code>429</code></td><td><code>rate_limited</code></td><td>Plus de 60 requêtes par minute</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <p class="note">La clé n'est affichée qu'une seule fois, à sa création ou à son remplacement. Gardez-la côté serveur, dans un coffre-fort de secrets&#8239;: jamais dans une page web, une application mobile ou un dépôt de code.</p>
+        <p>Une clé absente, fausse ou désactivée répond <code>401 authentication_failed</code>. Au-delà de votre limite, 60 requêtes par minute par défaut, l'API répond <code>429 throttled</code>&#8239;; l'en-tête <code>Retry-After</code> donne l'attente en secondes.</p>
       </section>
-      <section id="creer" aria-labelledby="creer-t">
-        <h2 id="creer-t">Créer une commande</h2>
+      <section id="devis" aria-labelledby="devis-t">
+        <h2 id="devis-t">Estimer un prix</h2>
         <div class="endpoint">
             <span class="method">POST</span>
-            <span>/v1/orders</span>
+            <span>/v1/partner/quote/</span>
         </div>
-
-        <h3>Corps de la requête</h3>
-        <div class="table-wrap" tabindex="0">
-            <table class="doc-table">
-                <thead><tr><th>Champ</th><th>Type</th><th><span class="visually-hidden">Obligation</span></th><th>Description</th></tr></thead>
-                <tbody>
-                    <tr><td><code>partnerOrderRef</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Votre identifiant interne de commande. Clé d'idempotence : renvoyer deux fois la même référence retourne la commande déjà créée.</td></tr>
-                    <tr><td><code>serviceType</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Ex. <code>LIVRAISON</code>, <code>STOCKAGE</code>, <code>DÉMÉNAGEMENT ET TRANSPORT</code>, <code>EXPÉDITION</code>.</td></tr>
-                    <tr><td><code>pickupAddress</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Adresse d'enlèvement.</td></tr>
-                    <tr><td><code>dropoffAddress</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Adresse de livraison.</td></tr>
-                    <tr><td><code>packageNature</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Nature du colis ou de la marchandise.</td></tr>
-                    <tr><td><code>vehicleType</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Type de véhicule souhaité.</td></tr>
-                    <tr><td><code>contactName</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Nom du contact terrain que le livreur peut joindre.</td></tr>
-                    <tr><td><code>contactPhone</code></td><td>string</td><td><span class="tag tag-req">requis</span></td><td>Téléphone du contact terrain.</td></tr>
-                    <tr><td><code>description</code></td><td>string</td><td><span class="tag tag-opt">optionnel</span></td><td>Notes libres (max 1000 caractères).</td></tr>
-                    <tr><td><code>photoUrls</code></td><td>string[]</td><td><span class="tag tag-opt">optionnel</span></td><td>URLs de photos du colis (max 10).</td></tr>
-                    <tr><td><code>additionalDetails</code></td><td>object</td><td><span class="tag tag-opt">optionnel</span></td><td>Métadonnées libres (volume, étage, etc.).</td></tr>
-                </tbody>
-            </table>
-        </div>
-
+        <p>Le prix est calculé par Camelia, à partir de la distance routière entre les deux points. Aucun montant ni aucune distance venant de vous n'est pris en compte.</p>
         <div class="code-block">
             <div class="code-head">
                 <span>Exemple — curl</span>
                 <button class="copy-btn" type="button">Copier</button>
             </div>
-            <pre tabindex="0"><code><span class="tok-cmt"># Création d'une commande, idempotente via partnerOrderRef</span>
-curl -X POST <span class="tok-str">"https://us-central1-camelia-89667.cloudfunctions.net/partnerApi/v1/orders"</span> \
-  -H <span class="tok-str">"Authorization: Bearer sk_live_VOTRE_CLE_API_SECRETE"</span> \
+            <pre tabindex="0"><code>curl -X POST <span class="tok-str">"https://api.camelia-logistics.com/v1/partner/quote/"</span> \
+  -H <span class="tok-str">"X-API-Key: VOTRE_CLE_API"</span> \
   -H <span class="tok-str">"Content-Type: application/json"</span> \
-  -d <span class="tok-str">'{
-    "partnerOrderRef": "CMD-2026-00042",
-    "serviceType": "LIVRAISON",
-    "pickupAddress": "Entrepôt Zone Industrielle, Douala",
-    "dropoffAddress": "12 Rue des Jardins, Douala",
-    "packageNature": "Pièces détachées",
-    "vehicleType": "Camionnette",
-    "contactName": "Awa Diop",
-    "contactPhone": "+237600000000",
-    "additionalDetails": { "poids_kg": 40 }
-  }'</span></code></pre>
+  -d '{
+    <span class="tok-str">"service_type"</span>: <span class="tok-str">"delivery"</span>,
+    <span class="tok-str">"vehicle_code"</span>: <span class="tok-str">"tricycle"</span>,
+    <span class="tok-str">"pickup_latitude"</span>: <span class="tok-str">"4.051100"</span>,
+    <span class="tok-str">"pickup_longitude"</span>: <span class="tok-str">"9.708500"</span>,
+    <span class="tok-str">"dropoff_latitude"</span>: <span class="tok-str">"4.021500"</span>,
+    <span class="tok-str">"dropoff_longitude"</span>: <span class="tok-str">"9.692300"</span>
+  }'</code></pre>
         </div>
-
-        <h3>Réponse</h3>
-        <p><code>201 Created</code> pour une nouvelle commande, ou <code>200 OK</code> si la commande existait déjà (idempotence) :</p>
         <div class="code-block">
             <div class="code-head">
-                <span>200 / 201 — application/json</span>
+                <span>200 — application/json</span>
                 <button class="copy-btn" type="button">Copier</button>
             </div>
             <pre tabindex="0"><code>{
-  <span class="tok-key">"order"</span>: {
-    <span class="tok-key">"id"</span>: <span class="tok-str">"f3c1a9..."</span>,
-    <span class="tok-key">"status"</span>: <span class="tok-str">"PENDING"</span>,
-    <span class="tok-key">"serviceType"</span>: <span class="tok-str">"LIVRAISON"</span>,
-    <span class="tok-key">"priceQuote"</span>: <span class="tok-const">null</span>,
-    <span class="tok-key">"isQuote"</span>: <span class="tok-const">true</span>,
-    <span class="tok-key">"contactName"</span>: <span class="tok-str">"Awa Diop"</span>,
-    <span class="tok-key">"partnerOrderRef"</span>: <span class="tok-str">"CMD-2026-00042"</span>,
-    <span class="tok-key">"source"</span>: <span class="tok-str">"partner_api"</span>,
-    <span class="tok-key">"createdAt"</span>: <span class="tok-str">"2026-08-04T10:15:00.000Z"</span>
-  }
+  <span class="tok-key">"price_total"</span>: <span class="tok-num">4280</span>,
+  <span class="tok-key">"distance_km"</span>: <span class="tok-str">"5.00"</span>
 }</code></pre>
         </div>
-        <p><code>400 invalid_request</code> si un champ requis est manquant ou invalide (détail dans <code>details</code>).</p>
+        <p>Le prix est en francs CFA. Pour une livraison, <code>vehicle_code</code> est obligatoire&#8239;; pour un déménagement, c'est <code>housing_type</code>. Si vous affichez <code>distance_km</code>, ajoutez la mention « Google Maps » à côté.</p>
+      </section>
+      <section id="creer" aria-labelledby="creer-t">
+        <h2 id="creer-t">Créer une commande</h2>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/orders/</span>
+        </div>
+        <p>Cette route attend un formulaire <code>multipart/form-data</code>, à cause des photos. Un corps JSON répond <code>415</code>.</p>
+
+        <h3>Champs communs</h3>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Champ</th><th><span class="visually-hidden">Obligation</span></th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td><code>partner_reference</code></td><td><span class="tag tag-req">requis</span></td><td>Votre numéro de commande, 64 caractères au plus. Il est unique&#8239;: voir « Pas de doublon » ci-dessous.</td></tr>
+                    <tr><td><code>service_type</code></td><td><span class="tag tag-req">requis</span></td><td><code>delivery</code> (livraison) ou <code>moving</code> (déménagement). <code>shipping</code> et <code>storage</code> existent aussi, mais sont traités par l'équipe, sans prix automatique.</td></tr>
+                    <tr><td><code>pickup_address</code>, <code>dropoff_address</code></td><td><span class="tag tag-req">requis</span></td><td>Adresses lisibles par le chauffeur, 500 caractères au plus.</td></tr>
+                    <tr><td><code>pickup_latitude</code>, <code>pickup_longitude</code></td><td><span class="tag tag-req">requis</span></td><td>Point de collecte, au Cameroun, 6 décimales au plus.</td></tr>
+                    <tr><td><code>dropoff_latitude</code>, <code>dropoff_longitude</code></td><td><span class="tag tag-req">requis</span></td><td>Point de livraison, mêmes règles. Camelia ne devine pas un point à partir d'une adresse.</td></tr>
+                    <tr><td><code>recipient_name</code>, <code>recipient_phone</code></td><td><span class="tag tag-req">requis</span></td><td>Le destinataire. Téléphone au format international&#8239;: <code>+237690000001</code>.</td></tr>
+                    <tr><td><code>payer_phone</code></td><td><span class="tag tag-req">requis</span></td><td>Le numéro Mobile Money (MTN ou Orange) qui paiera, au format international.</td></tr>
+                    <tr><td><code>package_description</code></td><td><span class="tag tag-opt">optionnel</span></td><td>Texte libre, 2000 caractères au plus. Obligatoire pour <code>shipping</code> et <code>storage</code>.</td></tr>
+                    <tr><td><code>promo_code</code></td><td><span class="tag tag-opt">optionnel</span></td><td>Code promotionnel Camelia.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Pour une livraison</h3>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Champ</th><th><span class="visually-hidden">Obligation</span></th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td><code>package_photos</code></td><td><span class="tag tag-req">requis</span></td><td>1 à 3 photos du colis, JPEG, PNG ou WebP, 8 Mo au plus chacune. Répétez le champ pour chaque photo.</td></tr>
+                    <tr><td><code>package_weight_kg</code></td><td><span class="tag tag-req">requis</span></td><td>Poids déclaré, en kilogrammes.</td></tr>
+                    <tr><td><code>vehicle_code</code></td><td><span class="tag tag-opt">optionnel</span></td><td>Absent&#8239;: le plus petit véhicule adapté au poids. Un véhicule trop petit est refusé.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Pour un déménagement</h3>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Champ</th><th><span class="visually-hidden">Obligation</span></th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td><code>housing_type</code></td><td><span class="tag tag-req">requis</span></td><td><code>room</code> (chambre), <code>studio_2</code>, <code>studio_3</code> ou <code>apartment</code>.</td></tr>
+                    <tr><td><code>vehicle_code</code></td><td><span class="tag tag-req">requis</span></td><td>Un véhicule autorisé pour ce logement.</td></tr>
+                    <tr><td><code>handling_type</code></td><td><span class="tag tag-opt">optionnel</span></td><td><code>round_trip</code> pour demander la manutention, <code>none</code> par défaut.</td></tr>
+                    <tr><td><code>pickup_floor</code>, <code>dropoff_floor</code></td><td><span class="tag tag-opt">optionnel</span></td><td>Étages, de 0 à 50. 0 par défaut.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Véhicules</h3>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th><code>vehicle_code</code></th><th>Charge maximale</th><th>Livraison</th><th>Déménagement</th></tr></thead>
+                <tbody>
+                    <tr><td><code>tricycle</code></td><td>500 kg</td><td>oui</td><td><code>room</code>, <code>studio_2</code></td></tr>
+                    <tr><td><code>petite_camionnette</code></td><td>1 000 kg</td><td>oui</td><td><code>room</code></td></tr>
+                    <tr><td><code>fourgonnette</code></td><td>1 200 kg</td><td>oui</td><td><code>studio_2</code>, <code>studio_3</code>, <code>apartment</code></td></tr>
+                    <tr><td><code>camion_dina</code></td><td>3 000 kg</td><td>oui</td><td>non</td></tr>
+                    <tr><td><code>grand_camion</code></td><td>sans limite</td><td>non</td><td><code>studio_3</code>, <code>apartment</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="code-block">
+            <div class="code-head">
+                <span>Exemple — curl</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code><span class="tok-cmt"># Livraison d'un colis de 5 kg, avec une photo</span>
+curl -X POST <span class="tok-str">"https://api.camelia-logistics.com/v1/partner/orders/"</span> \
+  -H <span class="tok-str">"X-API-Key: VOTRE_CLE_API"</span> \
+  -F <span class="tok-str">"partner_reference=CMD-2026-00042"</span> \
+  -F <span class="tok-str">"service_type=delivery"</span> \
+  -F <span class="tok-str">"pickup_address=Boutique, rue Joffre, Akwa, Douala"</span> \
+  -F <span class="tok-str">"pickup_latitude=4.051100"</span> \
+  -F <span class="tok-str">"pickup_longitude=9.708500"</span> \
+  -F <span class="tok-str">"dropoff_address=Immeuble bleu, Bonapriso, Douala"</span> \
+  -F <span class="tok-str">"dropoff_latitude=4.021500"</span> \
+  -F <span class="tok-str">"dropoff_longitude=9.692300"</span> \
+  -F <span class="tok-str">"recipient_name=Awa Diop"</span> \
+  -F <span class="tok-str">"recipient_phone=+237690000001"</span> \
+  -F <span class="tok-str">"payer_phone=+237670000001"</span> \
+  -F <span class="tok-str">"package_weight_kg=5"</span> \
+  -F <span class="tok-str">"package_photos=@colis.jpg"</span></code></pre>
+        </div>
+        <div class="code-block">
+            <div class="code-head">
+                <span>201 — application/json (extrait)</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>{
+  <span class="tok-key">"id"</span>: <span class="tok-str">"0b6c9f0e-6a0e-4a57-9b5e-2f1f6f0c7a11"</span>,
+  <span class="tok-key">"reference"</span>: <span class="tok-str">"CL-448217"</span>,
+  <span class="tok-key">"partner_reference"</span>: <span class="tok-str">"CMD-2026-00042"</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-str">"searching_driver"</span>,
+  <span class="tok-key">"vehicle_type"</span>: <span class="tok-str">"tricycle"</span>,
+  <span class="tok-key">"distance_km"</span>: <span class="tok-str">"5.00"</span>,
+  <span class="tok-key">"price_total"</span>: <span class="tok-str">"4280.00"</span>,
+  <span class="tok-key">"tracking_token"</span>: <span class="tok-str">"q3V8…"</span>,
+  <span class="tok-key">"created_at"</span>: <span class="tok-str">"2026-12-23T09:10:00Z"</span>
+}</code></pre>
+        </div>
+        <p>Gardez <code>id</code>, qui sert à toutes les autres routes, et <code>tracking_token</code>, qui sert au lien de suivi.</p>
+
+        <h3>Pas de doublon</h3>
+        <p>Une coupure réseau pendant la création&#8239;? <strong>Renvoyez la même requête avec la même <code>partner_reference</code>.</strong> Si la commande existait déjà, l'API répond <code>200</code> au lieu de <code>201</code> et rend cette commande, sans en créer une seconde. Une création refusée ne consomme pas la référence. Une commande annulée garde la sienne&#8239;: commandez de nouveau sous une autre.</p>
       </section>
       <section id="consulter" aria-labelledby="consulter-t">
-        <h2 id="consulter-t">Consulter une commande</h2>
+        <h2 id="consulter-t">Suivre et lister</h2>
         <div class="endpoint">
             <span class="method method-get">GET</span>
-            <span>/v1/orders/{id}</span>
+            <span>/v1/partner/orders/{id}/</span>
         </div>
-        <p>Renvoie <code>200</code> avec l'objet commande, ou <code>404 not_found</code> si elle n'existe pas ou n'appartient pas à votre compte.</p>
-      </section>
-      <section id="lister" aria-labelledby="lister-t">
-        <h2 id="lister-t">Lister vos commandes</h2>
+        <p>L'état complet d'une commande. En plus des champs de la création&#8239;:</p>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Champ</th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td><code>status</code>, <code>status_label</code></td><td>Le statut et son libellé en français.</td></tr>
+                    <tr><td><code>status_ribbon</code></td><td>Les cinq étapes visibles, avec leur heure de passage.</td></tr>
+                    <tr><td><code>eta_minutes</code></td><td>Minutes estimées avant la prochaine étape, ou <code>null</code> si l'estimation n'est pas possible.</td></tr>
+                    <tr><td><code>driver</code></td><td>Prénom, note et véhicule du chauffeur, ou <code>null</code> avant l'assignation.</td></tr>
+                    <tr><td><code>delivery_code_status</code></td><td><code>payment_not_open</code>, <code>payment_required</code>, <code>available</code> ou <code>not_applicable</code>.</td></tr>
+                    <tr><td><code>delivery_code</code></td><td>Le code de remise à 4 chiffres quand <code>delivery_code_status</code> vaut <code>available</code>, sinon <code>null</code>. C'est une chaîne&#8239;: <code>0471</code> est un code valide.</td></tr>
+                    <tr><td><code>proofs</code></td><td>Photos de collecte et de livraison. Leurs adresses expirent en quelques minutes&#8239;: téléchargez-les, n'enregistrez pas le lien.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Lister</h3>
         <div class="endpoint">
             <span class="method method-get">GET</span>
-            <span>/v1/orders?status=PENDING&amp;limit=20</span>
+            <span>/v1/partner/orders/</span>
         </div>
         <ul>
-            <li><code>status</code> <span class="tag tag-opt">(optionnel)</span> — filtre exact sur le statut.</li>
-            <li><code>limit</code> <span class="tag tag-opt">(optionnel, défaut 20, max 100)</span>.</li>
+            <li><code>status</code>&#8239;: filtre par statut, répétable (<code>?status=in_transit&amp;status=delivered</code>).</li>
+            <li><code>partner_reference</code>&#8239;: votre référence exacte.</li>
+            <li><code>page</code> et <code>page_size</code>&#8239;: 20 lignes par page, 100 au plus.</li>
         </ul>
+        <p>La réponse porte <code>count</code>, <code>next</code>, <code>previous</code> et <code>results</code>, les commandes les plus récentes d'abord.</p>
+      </section>
+      <section id="payer" aria-labelledby="payer-t">
+        <h2 id="payer-t">Paiement et code de remise</h2>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/orders/{id}/pay/</span>
+        </div>
+        <p>Envoie une demande de paiement Mobile Money, qui sonne aussitôt sur le téléphone du payeur. <strong>Aucune demande ne part sans votre appel</strong> ou celui de la page de suivi. Appelez cette route quand le payeur est prêt&#8239;: la demande expire en quelques minutes.</p>
+        <p>Le paiement est ouvert en <code>in_transit</code>, et encore en <code>delivered</code> si le colis a été remis sans paiement.</p>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Champ</th><th><span class="visually-hidden">Obligation</span></th><th>Description</th></tr></thead>
+                <tbody>
+                    <tr><td><code>payer_phone</code></td><td><span class="tag tag-opt">optionnel</span></td><td>Absent&#8239;: le <code>payer_phone</code> de la commande. Présent&#8239;: ce numéro est débité, et il remplace celui de la commande.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="code-block">
+            <div class="code-head">
+                <span>Exemple — curl</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>curl -X POST <span class="tok-str">"https://api.camelia-logistics.com/v1/partner/orders/ID_COMMANDE/pay/"</span> \
+  -H <span class="tok-str">"X-API-Key: VOTRE_CLE_API"</span> \
+  -H <span class="tok-str">"Content-Type: application/json"</span> \
+  -d '{ <span class="tok-str">"payer_phone"</span>: <span class="tok-str">"+237670000001"</span> }'</code></pre>
+        </div>
+        <p>La réponse <code>200</code> veut dire que la demande est partie, <strong>pas que la livraison est payée</strong>. Attendez le webhook <code>order.payment_confirmed</code>, puis lisez <code>delivery_code</code> sur la commande. Des frais de transaction Mobile Money peuvent s'ajouter au prix, à la charge du payeur.</p>
+        <ul>
+            <li><strong>Mauvais numéro ou demande expirée&#8239;:</strong> rappelez la route. Vers un autre numéro, c'est immédiat&#8239;; vers le même, il faut 2 minutes (<code>409 payment_already_pending</code>, avec <code>retry_after_seconds</code>).</li>
+            <li><strong>Opérateur en panne&#8239;:</strong> <code>400 payer_operator_unavailable</code> donne les opérateurs disponibles dans <code>available_operators</code>.</li>
+        </ul>
+
+        <h3>La page de suivi, avec « Payer »</h3>
+        <p>Votre client peut suivre la livraison et payer sans que vous n'ayez rien à développer. Composez ce lien avec le <code>tracking_token</code> de la commande&#8239;:</p>
+        <div class="code-block">
+            <div class="code-head">
+                <span>Lien de suivi</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>https://camelia-logistics.com/suivi/#TRACKING_TOKEN</code></pre>
+        </div>
+        <p>La demande part uniquement vers le <code>payer_phone</code> de la commande, affiché masqué. <strong>Le code de remise n'y figure jamais</strong>, car un lien circule&#8239;: c'est à vous de le transmettre au destinataire.</p>
+      </section>
+      <section id="annuler" aria-labelledby="annuler-t">
+        <h2 id="annuler-t">Annuler, relancer, régler des frais</h2>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/orders/{id}/cancel/</span>
+        </div>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>Moment de l'annulation</th><th>Frais</th></tr></thead>
+                <tbody>
+                    <tr><td>Aucun chauffeur n'a encore accepté</td><td>Gratuit</td></tr>
+                    <tr><td>Moins de 2 minutes après l'acceptation</td><td>Gratuit</td></tr>
+                    <tr><td>Plus tard, avant la collecte</td><td>1 000 FCFA</td></tr>
+                    <tr><td>Colis déjà collecté</td><td>1 000 FCFA, et le chauffeur rapporte le colis au point de collecte</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Une livraison déjà payée ne s'annule pas par l'API (<code>409 order_already_paid</code>)&#8239;: contactez le support. Dans la réponse, <code>fee</code> dit si des frais sont dus. Ajoutez <code>payer_phone</code> au corps pour envoyer tout de suite la demande de paiement de ces frais.</p>
+
+        <h3>Relancer la recherche</h3>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/orders/{id}/relaunch-search/</span>
+        </div>
+        <p>Sans chauffeur trouvé, la commande passe en <code>cancelled_by_system</code>. Cette route, sans corps, relance la recherche, trois fois au plus. Le prix est recalculé&#8239;: <code>price_changed</code> signale une différence.</p>
+
+        <h3>Les frais dus</h3>
+        <div class="endpoint">
+            <span class="method method-get">GET</span>
+            <span>/v1/partner/fees/</span>
+        </div>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/fees/{id}/pay/</span>
+        </div>
+        <p>Les frais d'annulation et de déplacement (véhicule inadapté au colis) sont dus par vous, pas par votre client. La liste se filtre avec <code>?status=due</code>. Sans <code>payer_phone</code>, la demande part vers celui de la commande concernée.</p>
+        <p class="note">Quand les frais dus atteignent votre plafond, 10 000 FCFA par défaut, l'API refuse les nouvelles commandes et les relances&#8239;: <code>409 partner_debt_limit_reached</code>. <code>details</code> donne <code>fee_ids</code>, <code>total_due</code> et <code>debt_limit</code>.</p>
+        <p>Une commande en <code>awaiting_fee_payment</code> attend ses frais de déplacement. Réglez-les dans les 30 minutes&#8239;: la recherche reprend aussitôt. Sinon, la commande est annulée.</p>
       </section>
       <section id="statuts" aria-labelledby="statuts-t">
         <h2 id="statuts-t">Statuts de commande</h2>
@@ -250,64 +424,163 @@ curl -X POST <span class="tok-str">"https://us-central1-camelia-89667.cloudfunct
             <table class="doc-table">
                 <thead><tr><th>Statut</th><th>Signification</th></tr></thead>
                 <tbody>
-                    <tr><td><span class="status-dot is-pending" aria-hidden="true"></span><code>PENDING</code></td><td>Reçue, en attente de validation/tarification</td></tr>
-                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>ACCEPTED</code></td><td>Devis / prix accepté</td></tr>
-                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>ASSIGNED</code></td><td>Un livreur a été assigné</td></tr>
-                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>IN_PROGRESS</code></td><td>Livraison en cours</td></tr>
-                    <tr><td><span class="status-dot is-success" aria-hidden="true"></span><code>COMPLETED</code></td><td>Livrée</td></tr>
-                    <tr><td><span class="status-dot is-error" aria-hidden="true"></span><code>CANCELLED</code></td><td>Annulée</td></tr>
+                    <tr><td><span class="status-dot is-pending" aria-hidden="true"></span><code>searching_driver</code></td><td>Recherche d'un chauffeur</td></tr>
+                    <tr><td><span class="status-dot is-error" aria-hidden="true"></span><code>awaiting_fee_payment</code></td><td>Frais de déplacement à régler pour reprendre la recherche</td></tr>
+                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>driver_assigned</code></td><td>Un chauffeur a accepté</td></tr>
+                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>driver_en_route_pickup</code></td><td>Le chauffeur va chercher le colis</td></tr>
+                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>picked_up</code></td><td>Colis récupéré</td></tr>
+                    <tr><td><span class="status-dot is-progress" aria-hidden="true"></span><code>in_transit</code></td><td>En route vers le destinataire. <strong>Le paiement est ouvert</strong></td></tr>
+                    <tr><td><span class="status-dot is-success" aria-hidden="true"></span><code>delivered</code></td><td>Colis remis</td></tr>
+                    <tr><td><span class="status-dot is-success" aria-hidden="true"></span><code>completed</code></td><td>Colis remis et livraison payée&#8239;: terminé</td></tr>
+                    <tr><td><span class="status-dot is-error" aria-hidden="true"></span><code>cancelled_by_client</code></td><td>Annulée par vous</td></tr>
+                    <tr><td><span class="status-dot is-error" aria-hidden="true"></span><code>cancelled_by_system</code></td><td>Aucun chauffeur trouvé, ou frais non réglés à temps. Peut être relancée</td></tr>
+                    <tr><td><span class="status-dot is-error" aria-hidden="true"></span><code>disputed</code></td><td>Litige, traité par le support</td></tr>
+                    <tr><td><span class="status-dot is-pending" aria-hidden="true"></span><code>draft</code></td><td>Expédition ou stockage&#8239;: l'équipe vous contacte</td></tr>
                 </tbody>
             </table>
         </div>
+        <p>Une commande peut revenir en arrière, de <code>driver_en_route_pickup</code> à <code>awaiting_fee_payment</code>, puis à <code>searching_driver</code>. Ignorez un statut que vous ne connaissez pas au lieu d'échouer&#8239;: d'autres peuvent s'ajouter.</p>
       </section>
       <section id="webhooks" aria-labelledby="webhooks-t">
-        <h2 id="webhooks-t">Webhooks — notifications de statut</h2>
-        <p>Si une <code>webhookUrl</code> a été configurée pour votre compte, Camelia Logistics envoie un <code>POST</code> signé à chaque changement de statut important (<code>ACCEPTED</code>, <code>ASSIGNED</code>, <code>IN_PROGRESS</code>, <code>COMPLETED</code>, <code>CANCELLED</code>).</p>
+        <h2 id="webhooks-t">Webhooks</h2>
+        <div class="endpoint">
+            <span class="method">POST</span>
+            <span>/v1/partner/webhooks/</span>
+        </div>
+        <p>Enregistrez l'adresse qui recevra les événements. Elle doit être en <code>https</code>, sur un domaine public.</p>
+        <div class="code-block">
+            <div class="code-head">
+                <span>Exemple — curl</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>curl -X POST <span class="tok-str">"https://api.camelia-logistics.com/v1/partner/webhooks/"</span> \
+  -H <span class="tok-str">"X-API-Key: VOTRE_CLE_API"</span> \
+  -H <span class="tok-str">"Content-Type: application/json"</span> \
+  -d '{ <span class="tok-str">"url"</span>: <span class="tok-str">"https://votre-domaine.com/webhooks/camelia"</span> }'</code></pre>
+        </div>
+        <div class="code-block">
+            <div class="code-head">
+                <span>201 — application/json</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>{
+  <span class="tok-key">"url"</span>: <span class="tok-str">"https://votre-domaine.com/webhooks/camelia"</span>,
+  <span class="tok-key">"secret"</span>: <span class="tok-str">"SECRET_DE_SIGNATURE"</span>
+}</code></pre>
+        </div>
+        <p class="note">Le <code>secret</code> n'est rendu qu'une fois. Un nouvel appel remplace l'adresse <strong>et</strong> le secret&#8239;: l'ancien cesse aussitôt de signer.</p>
 
         <ol class="flow flow-small" aria-label="Chemin d'un webhook">
             <li>Camelia</li><li>Signature HMAC-SHA256</li><li>Votre serveur</li>
         </ol>
 
-        <h3>Payload</h3>
+        <h3>Deux événements</h3>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th><code>event</code></th><th>Quand</th><th>Champs propres</th></tr></thead>
+                <tbody>
+                    <tr><td><code>order.status_changed</code></td><td>À chaque changement de statut</td><td><code>status</code>, <code>previous_status</code>, et <code>driver</code> une fois un chauffeur assigné</td></tr>
+                    <tr><td><code>order.payment_confirmed</code></td><td>Une seule fois, quand la livraison est entièrement payée</td><td><code>status</code>&#8239;: le statut au moment de l'envoi</td></tr>
+                </tbody>
+            </table>
+        </div>
         <div class="code-block">
             <div class="code-head">
                 <span>POST — application/json</span>
                 <button class="copy-btn" type="button">Copier</button>
             </div>
             <pre tabindex="0"><code>{
-  <span class="tok-key">"event"</span>: <span class="tok-str">"order.status_changed"</span>,
-  <span class="tok-key">"orderId"</span>: <span class="tok-str">"f3c1a9..."</span>,
-  <span class="tok-key">"partnerOrderRef"</span>: <span class="tok-str">"CMD-2026-00042"</span>,
-  <span class="tok-key">"status"</span>: <span class="tok-str">"ASSIGNED"</span>,
-  <span class="tok-key">"priceQuote"</span>: <span class="tok-num">4500</span>,
-  <span class="tok-key">"timestamp"</span>: <span class="tok-str">"2026-08-04T10:20:00.000Z"</span>
+  <span class="tok-key">"event"</span>: <span class="tok-str">"order.payment_confirmed"</span>,
+  <span class="tok-key">"order_id"</span>: <span class="tok-str">"0b6c9f0e-6a0e-4a57-9b5e-2f1f6f0c7a11"</span>,
+  <span class="tok-key">"order_reference"</span>: <span class="tok-str">"CL-448217"</span>,
+  <span class="tok-key">"partner_reference"</span>: <span class="tok-str">"CMD-2026-00042"</span>,
+  <span class="tok-key">"status"</span>: <span class="tok-str">"in_transit"</span>,
+  <span class="tok-key">"occurred_at"</span>: <span class="tok-str">"2026-12-23T10:42:07.512000+00:00"</span>
 }</code></pre>
         </div>
+        <p>Le code de remise n'est jamais dans un webhook&#8239;: à <code>order.payment_confirmed</code>, relisez la commande.</p>
+        <p>Deux cas n'ont <strong>pas</strong> d'événement de paiement. Une livraison gratuite (code promo) a son code lisible dès <code>in_transit</code>. Et si le support débloque le code pendant une panne Mobile Money, il vous prévient directement. À <code>in_transit</code>, relisez donc toujours <code>delivery_code_status</code>.</p>
 
-        <h3>Vérification de la signature</h3>
-        <p>Chaque requête contient un en-tête <code>X-Camelia-Signature</code> = HMAC-SHA256(corps JSON brut, <code>webhookSecret</code>), encodé en hexadécimal :</p>
+        <h3>Vérifier la signature</h3>
+        <p>L'en-tête <code>X-Camelia-Signature</code> est le HMAC-SHA256 du <strong>corps brut</strong> avec votre <code>secret</code>, en hexadécimal. Calculez-le sur les octets reçus, avant de lire le JSON.</p>
         <div class="code-block">
             <div class="code-head">
                 <span>Node.js</span>
                 <button class="copy-btn" type="button">Copier</button>
             </div>
-            <pre tabindex="0"><code><span class="tok-key">const</span> crypto = require(<span class="tok-str">'crypto'</span>);
+            <pre tabindex="0"><code>const crypto = require(<span class="tok-str">'crypto'</span>);
 
-<span class="tok-key">function</span> isValidSignature(rawBody, signatureHeader, webhookSecret) {
-  <span class="tok-key">const</span> expected = crypto.createHmac(<span class="tok-str">'sha256'</span>, webhookSecret)
-    .update(rawBody).digest(<span class="tok-str">'hex'</span>);
-  <span class="tok-key">return</span> crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signatureHeader));
+function isValidSignature(rawBody, signature, secret) {
+  const expected = crypto.createHmac(<span class="tok-str">'sha256'</span>, secret).update(rawBody).digest(<span class="tok-str">'hex'</span>);
+  const received = Buffer.from(signature || <span class="tok-str">''</span>);
+  <span class="tok-cmt">// timingSafeEqual refuse deux longueurs différentes</span>
+  return received.length === expected.length
+    &amp;&amp; crypto.timingSafeEqual(Buffer.from(expected), received);
 }</code></pre>
         </div>
+        <div class="code-block">
+            <div class="code-head">
+                <span>Python</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>import hashlib
+import hmac
 
-        <p class="note">Répondez <code>2xx</code> rapidement (&lt; 5s). Camelia retente jusqu'à 3 fois en cas d'échec ou de timeout, puis abandonne — utilisez <code>GET /v1/orders/{id}</code> en secours si vous suspectez un événement manqué.</p>
+def is_valid_signature(raw_body: bytes, signature: str, secret: str) -&gt; bool:
+    expected = hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected.encode(), (signature or <span class="tok-str">''</span>).encode())</code></pre>
+        </div>
+
+        <h3>Réessais</h3>
+        <p>Répondez <code>2xx</code> en moins de 5 secondes, et traitez l'événement ensuite. Une redirection compte comme un échec. Camelia réessaie trois fois&#8239;: 30 secondes, 2 minutes, puis 8 minutes après l'échec précédent.</p>
+        <ul>
+            <li>Un même événement peut arriver deux fois&#8239;: traitez-le une seule fois.</li>
+            <li>Deux événements peuvent arriver dans le désordre&#8239;: fiez-vous à <code>occurred_at</code>, ou relisez la commande.</li>
+            <li>En cas de doute, <code>GET /v1/partner/orders/{id}/</code> fait toujours foi.</li>
+        </ul>
+      </section>
+      <section id="erreurs" aria-labelledby="erreurs-t">
+        <h2 id="erreurs-t">Erreurs</h2>
+        <p>Toutes les erreurs ont la même forme. Testez <code>code</code>, qui est stable&#8239;; <code>message</code> est écrit pour un humain et peut changer.</p>
+        <div class="code-block">
+            <div class="code-head">
+                <span>400 — application/json</span>
+                <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre tabindex="0"><code>{
+  <span class="tok-key">"code"</span>: <span class="tok-str">"distance_exceeds_maximum"</span>,
+  <span class="tok-key">"message"</span>: <span class="tok-str">"…"</span>,
+  <span class="tok-key">"details"</span>: {}
+}</code></pre>
+        </div>
+        <div class="table-wrap" tabindex="0">
+            <table class="doc-table">
+                <thead><tr><th>HTTP</th><th><code>code</code></th><th>Que faire</th></tr></thead>
+                <tbody>
+                    <tr><td>400</td><td><code>invalid</code></td><td>Corriger les champs indiqués dans <code>details</code></td></tr>
+                    <tr><td>400</td><td><code>coordinates_outside_service_area</code>, <code>distance_exceeds_maximum</code></td><td>Point hors du Cameroun, ou trajet trop long pour une course en ville</td></tr>
+                    <tr><td>400</td><td><code>vehicle_below_declared_weight</code>, <code>vehicle_not_allowed_for_housing_type</code>, <code>unknown_vehicle_type</code>, <code>vehicle_type_not_available_for_delivery</code></td><td>Choisir un autre véhicule</td></tr>
+                    <tr><td>400</td><td><code>payer_phone_unsupported</code>, <code>payer_operator_unavailable</code></td><td>Demander un autre numéro au payeur</td></tr>
+                    <tr><td>401</td><td><code>authentication_failed</code></td><td>Vérifier la clé</td></tr>
+                    <tr><td>404</td><td><code>not_found</code></td><td>Commande ou frais inconnus, ou qui ne sont pas à vous</td></tr>
+                    <tr><td>409</td><td><code>invalid_order_transition</code></td><td>Le paiement n'est pas ouvert à ce statut</td></tr>
+                    <tr><td>409</td><td><code>order_already_paid</code>, <code>order_not_cancellable</code>, <code>order_not_relaunchable</code>, <code>search_relaunch_limit_reached</code>, <code>fee_not_due</code></td><td>L'action n'est plus possible&#8239;: relire la commande</td></tr>
+                    <tr><td>409</td><td><code>payment_already_pending</code></td><td>Attendre <code>retry_after_seconds</code></td></tr>
+                    <tr><td>409</td><td><code>partner_debt_limit_reached</code></td><td>Régler les frais dus</td></tr>
+                    <tr><td>429</td><td><code>throttled</code></td><td>Attendre <code>Retry-After</code> secondes</td></tr>
+                    <tr><td>502, 503</td><td><code>payment_provider_unavailable</code>, <code>distance_unavailable</code>…</td><td>Panne passagère&#8239;: réessayer un peu plus tard</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>La liste complète, route par route, est dans la <a href="https://api.camelia-logistics.com/api/docs/">référence OpenAPI</a>.</p>
       </section>
       <section id="bonnes-pratiques" aria-labelledby="bonnes-pratiques-t">
         <h2 id="bonnes-pratiques-t">Bonnes pratiques</h2>
         <ul>
-            <li><strong>Idempotence :</strong> générez toujours un <code>partnerOrderRef</code> unique et stable — un renvoi réseau ne créera jamais de doublon.</li>
-            <li><strong>Rotation de clé :</strong> en cas de doute sur une fuite, demandez une rotation immédiate ; aucune interruption de service si vous mettez à jour la clé dans la foulée.</li>
-            <li><strong>Limites :</strong> 60 requêtes par minute par compte. Contactez-nous si votre volume dépasse quelques centaines de commandes par mois.</li>
+            <li><strong>Doublons&#8239;:</strong> une <code>partner_reference</code> stable par commande, renvoyée telle quelle après une coupure.</li>
+            <li><strong>Code de remise&#8239;:</strong> transmettez-le au seul destinataire, une fois la livraison payée. Relisez-le s'il dit que le code ne marche pas&#8239;: il change après trois essais ratés.</li>
+            <li><strong>Clé compromise&#8239;:</strong> demandez-en une nouvelle aussitôt. L'ancienne cesse de fonctionner immédiatement.</li>
+            <li><strong>Volume&#8239;:</strong> contactez-nous si 60 requêtes par minute ne suffisent pas.</li>
         </ul>
       </section>
       <section id="devenir-partenaire" aria-labelledby="devenir-partenaire-t">

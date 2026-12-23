@@ -212,30 +212,31 @@ Supprimé : « livraisons interurbaines vers les principaux axes du Cameroun »,
 | **Texte** | Téléchargez l'application, décrivez votre besoin, voyez le prix et commandez. | Vous avez un véhicule et vos papiers en règle ? Rejoignez le réseau Camelia Logistics à Douala, Yaoundé ou Bafoussam. Pièce d'identité, permis de conduire et carte grise sont vérifiés avant l'activation de votre compte. |
 | **Bouton** | `Télécharger l'application` → `#telecharger` | `Postuler sur WhatsApp` → `https://wa.me/237657519744?text=` + `Bonjour Camelia Logistics, je souhaite devenir transporteur partenaire. Voici mon véhicule et ma zone d'activité :` |
 
-### 2.8 Développeurs (noir, style terminal) *(inchangé sur le fond)*
+### 2.8 Développeurs (noir, style terminal) *(exemple réécrit pour l'API V2, 23/12/2026)*
 
 - **Surtitre** : `API Partenaires`
 - **H2** : **Branchez vos commandes sur Camelia Logistics.**
 - **Texte** :
-  > API REST, authentification par clé API, idempotence garantie et webhooks signés HMAC-SHA256 à chaque changement de statut.
-- **Exemple** (repris tel quel de `api-partenaires.html`) :
+  > API REST, authentification par clé API, commandes sans doublon et webhooks signés HMAC-SHA256 à chaque changement de statut.
+- **Exemple** (le même que dans `api-partenaires.html`) :
 
 ```
-# Création d'une commande, idempotente via partnerOrderRef
-curl -X POST "https://us-central1-camelia-89667.cloudfunctions.net/partnerApi/v1/orders" \
-  -H "Authorization: Bearer sk_live_VOTRE_CLE_API_SECRETE" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "partnerOrderRef": "CMD-2026-00042",
-    "serviceType": "LIVRAISON",
-    "pickupAddress": "Entrepôt Zone Industrielle, Douala",
-    "dropoffAddress": "12 Rue des Jardins, Douala",
-    "packageNature": "Pièces détachées",
-    "vehicleType": "Camionnette",
-    "contactName": "Awa Diop",
-    "contactPhone": "+237600000000",
-    "additionalDetails": { "poids_kg": 40 }
-  }'
+# Création d'une livraison, sans doublon grâce à partner_reference
+curl -X POST "https://api.camelia-logistics.com/v1/partner/orders/" \
+  -H "X-API-Key: VOTRE_CLE_API" \
+  -F "partner_reference=CMD-2026-00042" \
+  -F "service_type=delivery" \
+  -F "pickup_address=Boutique, rue Joffre, Akwa, Douala" \
+  -F "pickup_latitude=4.051100" \
+  -F "pickup_longitude=9.708500" \
+  -F "dropoff_address=Immeuble bleu, Bonapriso, Douala" \
+  -F "dropoff_latitude=4.021500" \
+  -F "dropoff_longitude=9.692300" \
+  -F "recipient_name=Awa Diop" \
+  -F "recipient_phone=+237690000001" \
+  -F "payer_phone=+237670000001" \
+  -F "package_weight_kg=5" \
+  -F "package_photos=@colis.jpg"
 ```
 
 - **Bouton** : `Lire la documentation` → `api-partenaires.html`
@@ -418,21 +419,17 @@ Articles 1, 2, 3, 7, 8 : **inchangés, mot pour mot**. Articles corrigés :
 
 ## 8. `api-partenaires.html` — API Partenaires *(URL protégée)*
 
+**Réécrite le 23/12/2026 pour l'API V2** (T14.5 du dépôt `camelia`). Source de vérité : `docs/specs/07-api.md` § 7.6
+et le schéma OpenAPI (`https://api.camelia-logistics.com/api/docs/`). La page reste un guide : elle ne recopie pas la référence complète.
+
 - **`<title>`** : `API Partenaires : créer des commandes — Camelia Logistics`
-- **`meta description`** : `API REST Camelia Logistics pour les entreprises : créez et suivez vos commandes de transport, clé API, idempotence, webhooks signés HMAC-SHA256.`
-- **Structure technique conservée intégralement** : Authentification · Créer une commande · Consulter · Lister · Statuts ·
-  Webhooks · Bonnes pratiques · Devenir partenaire, avec tous les tableaux, codes HTTP, exemples curl, JSON et l'exemple Node.js.
+- **`meta description`** : `API REST Camelia Logistics pour les entreprises : créez, suivez et faites payer vos livraisons. Clé API, commandes sans doublon, webhooks signés HMAC-SHA256.`
+- **Sections** : Le parcours · Authentification · Estimer un prix · Créer une commande · Suivre et lister · Paiement et code ·
+  Annuler, relancer, frais · Statuts · Webhooks · Erreurs · Bonnes pratiques · Devenir partenaire.
+- **Ancres citées ailleurs sur le site** : `#webhooks` (pied de page). Ne pas la renommer.
 
-Inventaire technique (inchangé) :
-- Base URL `https://us-central1-camelia-89667.cloudfunctions.net/partnerApi` ; clé `sk_live_…` en `Authorization: Bearer`, affichée une seule fois, HTTPS obligatoire.
-- Erreurs `401 unauthorized`, `403 forbidden`, `429 rate_limited` (> 60 req/min).
-- `POST /v1/orders` : `partnerOrderRef` (requis, idempotence), `serviceType`, `pickupAddress`, `dropoffAddress`, `packageNature`, `vehicleType`, `contactName`, `contactPhone` (requis), `description` (≤ 1000 car.), `photoUrls` (≤ 10), `additionalDetails` (optionnels). `201` / `200`, `400 invalid_request`.
-- `GET /v1/orders/{id}` → `200` / `404 not_found`. `GET /v1/orders?status=&limit=` (défaut 20, max 100).
-- Statuts `PENDING`, `ACCEPTED`, `ASSIGNED`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
-- Webhooks : `POST` signé `X-Camelia-Signature` = HMAC-SHA256 (corps brut, `webhookSecret`) en hexadécimal ; réponse `2xx` en < 5 s ; 3 tentatives puis abandon.
-
-**Seule modification de texte** : le chapô dit « notifications de statut **en temps réel** via webhooks signés »
-→ « notifications de statut **à chaque changement**, via webhooks signés ». Points techniques signalés : § 11 Q3.
+**À corriger ici si le back-office change la valeur** : tableau des véhicules (charges, logements autorisés), 60 requêtes par
+minute, plafond de frais dus de 10 000 FCFA, frais d'annulation de 1 000 FCFA après 2 minutes, 3 relances.
 
 ---
 
@@ -487,7 +484,7 @@ Jamais d'`aggregateRating` ni de `Review`.
 |---|---|---|
 | Q1 | Déménagement, « devis avec photos » | **Mot « devis » retiré.** Texte du § 2.5 : prix calculé et affiché avant validation, comme tout ce qui se commande dans l'app. |
 | Q2 | Stockage | **Sur demande · WhatsApp** (décision du 27/11 maintenue). |
-| Q3 | `api-partenaires.html` | **Contenu technique laissé tel quel** : tu réécriras la documentation plus tard. Seul le chapô perd « en temps réel » (règle du site). La page reçoit le nouveau design. |
+| Q3 | `api-partenaires.html` | **Contenu technique laissé tel quel** : tu réécriras la documentation plus tard. Seul le chapô perd « en temps réel » (règle du site). La page reçoit le nouveau design. **Réécrite le 23/12/2026** (§ 8). |
 | Q4 | Témoignages | Faute corrigée : « toutes les semaines ». |
 | Q5 | Favicon | **Option (a)** : « C » blanc sur `#0E0E10`, point indigo. |
 | Q6 | Dates de mise à jour | Novembre 2026 pour `legal.html`, `/privacy-policy/`, `/terms-of-service/` ; Août 2026 conservé ailleurs. |

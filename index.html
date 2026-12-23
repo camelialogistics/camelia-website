@@ -652,26 +652,27 @@
         <div class="devs-text reveal">
           <p class="eyebrow">API Partenaires</p>
           <h2 id="devs-title">Branchez vos commandes sur Camelia Logistics.</h2>
-          <p>API REST, authentification par clé API, idempotence garantie et webhooks signés HMAC-SHA256 à chaque changement de statut.</p>
+          <p>API REST, authentification par clé API, commandes sans doublon et webhooks signés HMAC-SHA256 à chaque changement de statut.</p>
           <a class="btn btn-light" href="api-partenaires.html">Lire la documentation <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <figure class="terminal reveal" aria-labelledby="term-cap">
-          <figcaption id="term-cap"><span class="verb">POST</span> /v1/orders</figcaption>
-<pre tabindex="0" aria-label="Exemple de requête de création de commande"><code><span class="c"># Création d'une commande, idempotente via partnerOrderRef</span>
-curl -X POST <span class="s">"https://us-central1-camelia-89667.cloudfunctions.net/partnerApi/v1/orders"</span> \
-  -H <span class="s">"Authorization: Bearer sk_live_VOTRE_CLE_API_SECRETE"</span> \
-  -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{
-    <span class="k">"partnerOrderRef"</span>: "CMD-2026-00042",
-    <span class="k">"serviceType"</span>: "LIVRAISON",
-    <span class="k">"pickupAddress"</span>: "Entrepôt Zone Industrielle, Douala",
-    <span class="k">"dropoffAddress"</span>: "12 Rue des Jardins, Douala",
-    <span class="k">"packageNature"</span>: "Pièces détachées",
-    <span class="k">"vehicleType"</span>: "Camionnette",
-    <span class="k">"contactName"</span>: "Awa Diop",
-    <span class="k">"contactPhone"</span>: "+237600000000",
-    <span class="k">"additionalDetails"</span>: { <span class="k">"poids_kg"</span>: 40 }
-  }'</span></code></pre>
+          <figcaption id="term-cap"><span class="verb">POST</span> /v1/partner/orders/</figcaption>
+<pre tabindex="0" aria-label="Exemple de requête de création de commande"><code><span class="c"># Création d'une livraison, sans doublon grâce à partner_reference</span>
+curl -X POST <span class="s">"https://api.camelia-logistics.com/v1/partner/orders/"</span> \
+  -H <span class="s">"X-API-Key: VOTRE_CLE_API"</span> \
+  -F <span class="s">"<span class="k">partner_reference</span>=CMD-2026-00042"</span> \
+  -F <span class="s">"<span class="k">service_type</span>=delivery"</span> \
+  -F <span class="s">"<span class="k">pickup_address</span>=Boutique, rue Joffre, Akwa, Douala"</span> \
+  -F <span class="s">"<span class="k">pickup_latitude</span>=4.051100"</span> \
+  -F <span class="s">"<span class="k">pickup_longitude</span>=9.708500"</span> \
+  -F <span class="s">"<span class="k">dropoff_address</span>=Immeuble bleu, Bonapriso, Douala"</span> \
+  -F <span class="s">"<span class="k">dropoff_latitude</span>=4.021500"</span> \
+  -F <span class="s">"<span class="k">dropoff_longitude</span>=9.692300"</span> \
+  -F <span class="s">"<span class="k">recipient_name</span>=Awa Diop"</span> \
+  -F <span class="s">"<span class="k">recipient_phone</span>=+237690000001"</span> \
+  -F <span class="s">"<span class="k">payer_phone</span>=+237670000001"</span> \
+  -F <span class="s">"<span class="k">package_weight_kg</span>=5"</span> \
+  -F <span class="s">"<span class="k">package_photos</span>=@colis.jpg"</span></code></pre>
         </figure>
       </div>
     </div>
