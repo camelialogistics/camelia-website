@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Page de suivi d'une livraison (/suivi/#jeton) : statut, ruban, paiement.
+   Les couleurs du logo ne servent qu'aux étapes, comme dans l'app.
+   ========================================================================== */
+
+.track-hero { padding-bottom: 48px; }
+.track-hero h1 { margin-top: 0; }
+.track-hero .chapo strong { color: #fff; }
+
+.track-layout { padding-top: 48px; padding-bottom: 88px; }
+.track-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; }
+/* `display: grid` l'emporterait sur l'attribut `hidden` */
+.track-grid[hidden], .track-layout .btn[hidden] { display: none; }
+
+#track-status { margin-top: 8px; font-size: clamp(30px, 4vw, 46px); }
+.track-eta { margin-top: 10px; font-size: 17px; color: var(--text-soft); }
+
+.track-steps { margin: 32px 0; }
+.track-steps li { --dot: var(--line); position: relative; padding: 0 0 28px 38px; color: var(--muted); }
+.track-steps li:last-child { padding-bottom: 0; }
+.track-steps li::before {
+  content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px;
+  border-radius: 50%; border: 2px solid var(--line); background: #fff;
+}
+.track-steps li::after {
+  content: ""; position: absolute; left: 8px; top: 25px; bottom: 1px; width: 2px; background: var(--line);
+}
+.track-steps li:last-child::after { display: none; }
+.track-steps li.is-done { color: var(--ink); }
+.track-steps li.is-done::before { background: var(--dot); border-color: var(--dot); }
+.track-steps li.is-current b { font-weight: 700; }
+.track-steps li.is-current::before { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--dot); }
+.track-steps b { display: block; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.track-steps time { font-size: 14px; color: var(--muted); }
+.track-steps [data-step="order_received"] { --dot: var(--sky); }
+.track-steps [data-step="driver_assigned"] { --dot: var(--magenta); }
+.track-steps [data-step="picked_up"] { --dot: var(--yellow); }
+.track-steps [data-step="en_route"] { --dot: var(--red); }
+.track-steps [data-step="delivered"] { --dot: var(--green); }
+
+.track-pay { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); }
+.track-pay h2 { font-size: 26px; }
+.track-pay p { margin-top: 14px; line-height: 1.65; color: var(--text-soft); }
+.track-pay .track-small { font-size: 14.5px; color: var(--muted); }
+.track-pay .btn { width: 100%; margin-top: 22px; }
+.track-pay .track-notice { font-weight: 600; color: var(--ink); }
+.track-pay .track-notice:empty { display: none; }
+.track-layout .btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+#track-message .btn { margin-top: 4px; }
+.track-help { margin-top: 56px; font-size: 15px; color: var(--muted); }
+
+/* Au téléphone, le paiement passe avant le détail des étapes */
+@media (max-width: 899px) {
+  .track-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .track-pay { order: -1; padding: 22px; }
+}

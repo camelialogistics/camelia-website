@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivre une livraison — Camelia Logistics</title>
+<meta name="description" content="Suivez l'avancement de votre livraison Camelia Logistics et réglez-la par Mobile Money.">
+<!-- Le jeton de suivi est dans le fragment (#…) : la page n'est ni indexée, ni citée comme origine. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E0E10">
+
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/page.css">
+<link rel="stylesheet" href="../assets/css/track.css">
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/track.js"></script>
+</head>
+<body class="page">
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a class="brand" href="../" aria-label="Camelia Logistics, accueil">Camelia <span>Logistics</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="../#trajet">Le trajet</a>
+      <a href="../#services">Services</a>
+      <a href="../#villes">Villes</a>
+      <a href="../#avis">Avis</a>
+      <a href="../#developpeurs">Développeurs</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="../#telecharger">Télécharger l'app</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav class="menu-panel" id="menu" aria-label="Menu mobile" hidden>
+    <a href="../#trajet">Le trajet</a>
+    <a href="../#services">Services</a>
+    <a href="../#villes">Villes</a>
+    <a href="../#avis">Avis</a>
+    <a href="../#developpeurs">Développeurs</a>
+    <a href="../#faq">FAQ</a>
+    <a class="menu-cta" href="../#telecharger">Télécharger l'app</a>
+  </nav>
+</header>
+
+<main id="contenu">
+  <header class="doc-hero track-hero">
+    <div class="wrap">
+      <h1>Votre livraison</h1>
+      <p class="chapo" id="track-ref" hidden>Commande <strong></strong></p>
+    </div>
+  </header>
+
+  <div class="wrap track-layout">
+    <noscript><p class="note">Cette page a besoin de JavaScript pour afficher votre livraison.</p></noscript>
+
+    <!-- Chargement, lien invalide, panne : un seul message à la fois -->
+    <div id="track-message" role="status" hidden>
+      <p class="note"></p>
+      <button class="btn btn-line" type="button" id="track-retry" hidden>Réessayer</button>
+    </div>
+
+    <div id="track-content" class="track-grid" hidden>
+      <section aria-labelledby="track-status-t">
+        <p class="eyebrow" id="track-status-t">Où en est le colis</p>
+        <h2 id="track-status"></h2>
+        <p id="track-eta" class="track-eta" hidden></p>
+        <ol class="track-steps" id="track-steps"></ol>
+        <button class="btn btn-line" type="button" id="track-refresh">Actualiser</button>
+      </section>
+
+      <section class="track-pay" id="track-pay" aria-labelledby="track-pay-t" hidden>
+        <h2 id="track-pay-t"></h2>
+        <p id="track-pay-text"></p>
+        <p id="track-pay-fees" class="track-small" hidden>Le montant s'affiche sur ce téléphone avant la validation. Des frais de transaction Mobile Money peuvent s'y ajouter.</p>
+        <button class="btn btn-primary" type="button" id="track-pay-btn" hidden>Payer</button>
+        <p id="track-pay-notice" class="track-notice" role="status"></p>
+      </section>
+    </div>
+
+    <p class="track-help">Un problème avec cette livraison&#8239;? <a href="../support/">Contactez le support</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../">Camelia <span>Logistics</span></a>
+      <p>Votre partenaire de confiance pour le transport au Cameroun.</p>
+      <ul class="socials">
+        <li><a href="https://www.facebook.com/p/Camelia-logistics-100085180665945/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@camelia.logistics" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://wa.me/237657519744" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <nav aria-labelledby="f-nav">
+      <h2 id="f-nav">Navigation</h2>
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../#trajet">Le trajet</a></li>
+        <li><a href="../#services">Services</a></li>
+        <li><a href="../#villes">Villes</a></li>
+        <li><a href="../#avis">Avis</a></li>
+        <li><a href="../#faq">FAQ</a></li>
+        <li><a href="../#telecharger">Télécharger</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-legal">
+      <h2 id="f-legal">Légal</h2>
+      <ul>
+        <li><a href="../legal.html">À propos</a></li>
+        <li><a href="../privacy-policy/">Politique de confidentialité</a></li>
+        <li><a href="../terms-of-service/">Conditions d'utilisation</a></li>
+        <li><a href="../account-deletion/">Suppression de compte</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-dev">
+      <h2 id="f-dev">Développeurs</h2>
+      <ul>
+        <li><a href="../api-partenaires.html">API Partenaires</a></li>
+        <li><a href="../api-partenaires.html#webhooks">Webhooks</a></li>
+        <li><a href="mailto:camelialogisticss@gmail.com?subject=Devenir%20partenaire%20API">Devenir partenaire API</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <address>
+        Entrée Casa, Douala, Cameroun<br>
+        <a href="tel:+237657519744">+237 6 57 51 97 44</a><br>
+        <a href="mailto:camelialogisticss@gmail.com">camelialogisticss@gmail.com</a>
+      </address>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-year>2026</span> Camelia Logistics SARL. Tous droits réservés.</p>
+    <p>Design par Maximilien Pele</p>
+  </div>
+</footer>
+
+</body>
+</html>

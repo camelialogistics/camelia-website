@@ -23,12 +23,15 @@ privacy-policy/            Politique de confidentialité       │ URLs déclar�
 terms-of-service/          Conditions d'utilisation           │ App Store Connect et
 account-deletion/          Suppression de compte              │ Google Play Console :
 support/                   Support                            ┘ ne jamais les changer
+suivi/                     Suivi d'une livraison et paiement (lien privé, voir plus bas)
 404.html                   Page introuvable
 assets/css/site.css        Charte commune (couleurs, typo, nav, pied de page)
 assets/css/home.css        Accueil : route, véhicule, arrêts, sections
 assets/css/page.css        Pages secondaires
+assets/css/track.css       Page de suivi
 assets/js/site.js          Menu mobile, apparitions, copie de code (toutes les pages)
 assets/js/journey.js       Route, véhicule, statut, animations Lottie (accueil)
+assets/js/track.js         Page de suivi : lecture du statut, bouton « Payer »
 assets/lottie/             Animations .lottie auto-hébergées
 assets/vendor/             GSAP, lottie-web light (versions dans CREDITS.md)
 assets/fonts/              Polices WOFF2 auto-hébergées
@@ -49,6 +52,17 @@ tools/set-contact-email.sh contact@camelia-logistics.com
 ```sh
 python3 -m http.server 8000   # puis http://localhost:8000
 ```
+
+## Page de suivi
+
+`https://camelia-logistics.com/suivi/#<tracking_token>` : statut d'une livraison et, pour une commande partenaire,
+bouton « Payer ». C'est la seule page qui appelle l'API, par `/v1/track/…` **sur le domaine du site** : le nginx du
+VPS relaie ce chemin, et lui seul (dépôt backend, `deploy/nginx/conf.d/30-*.conf`). Contrat : dépôt backend,
+`docs/specs/07-api.md` § 7.6.6.
+
+- Le jeton est dans le fragment (`#…`) : il n'arrive pas dans les journaux avec l'adresse de la page.
+- La page n'affiche jamais le code de remise, le prix ni un numéro complet : le lien circule.
+- Avec `python3 -m http.server`, l'API n'est pas relayée : la page affiche « Aucune livraison ».
 
 ## Déploiement
 
